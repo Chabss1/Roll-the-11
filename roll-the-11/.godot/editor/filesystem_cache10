@@ -1,14 +1,16 @@
 63f7b34db8d8cdea90c76aacccf841ec
-::res://::1796613058
+::res://::1796613148
 icon.svg::CompressedTexture2D::1642151989703651177::1796611566::1796611612::1::::<><><>0<>0<>ee4a941c71221fac134dea428058ac24<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
-::res://Asset/::1796613062
-::res://Asset/Player/::1796613076
+::res://Asset/::1796614848
+::res://Asset/Player/::1796613079
 Basic Charakter Spritesheet.png::CompressedTexture2D::4927055980673154196::1796613076::1796613079::1::::<><><>0<>0<>140e00ce06abec84438721a18bb601e9<>res://.godot/imported/Basic Charakter Spritesheet.png-c1e9b16abf8424ea1cdc4ed9ce612ee2.ctex::
+::res://Asset/Tileset/::1796614850
+Dungeon_Tileset.png::CompressedTexture2D::8020958845852597590::1796614850::1796614853::1::::<><><>0<>0<>10e69ab7545fdc8322c822e7d4a5384b<>res://.godot/imported/Dungeon_Tileset.png-3de6abd41a48144766244358b5bc91b3.ctex::
 ::res://Scenes/::1796612225
 ::res://Scenes/Arena/::1796612501
 arena.tscn::PackedScene::7252335964950425694::1796612501::0::1::::<><><>0<>0<><>::uid://dha0jsuxxused::::res://Scenes/Player/Player.tscn
-::res://Scenes/Player/::1796612239
-Player.tscn::PackedScene::7652118930902783939::1796612239::0::1::::<><><>0<>0<><>::uid://drs8xi7i8mijh::::res://Scripts/Player/player.gd<>uid://xnqad4vnyya0::::res://icon.svg
+::res://Scenes/Player/::1796613885
+Player.tscn::PackedScene::7652118930902783939::1796613885::0::1::::<><><>0<>0<><>::uid://drs8xi7i8mijh::::res://Scripts/Player/player.gd<>uid://ccgx5llb5nojc::::res://Asset/Player/Basic Charakter Spritesheet.png
 ::res://Scripts/::1796611566
 ::res://Scripts/Player/::1796611566
-player.gd::GDScript::8391676396548641737::1796612197::0::1::::<>CharacterBody2D<><>0<>0<><>::
+player.gd::GDScript::8391676396548641737::1796613454::0::1::::<>CharacterBody2D<><>0<>0<><>::

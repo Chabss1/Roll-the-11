@@ -1,24 +1,31 @@
 extends CharacterBody2D
 
-const SPEED = 300.0
+const SPEED = 200.0
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
-var last_dir: Vector2 = Vector2.DOWN
 
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_vector("left", "right", "up", "down")
-	velocity = direction * SPEED
+	
+	# Lock to 4 directions (prevent diagonal movement)
+	if direction.x != 0:
+		direction.y = 0
+	elif direction.y != 0:
+		direction.x = 0
+		
+	velocity = direction.normalized() * SPEED
 	move_and_slide()
+	
+	update_animation(direction)
 
-	if direction != Vector2.ZERO:
-		last_dir = direction
-		update_walk_animation(direction)
-	else:
+func update_animation(dir: Vector2) -> void:
+	if dir == Vector2.ZERO:
 		anim.play("Idle")
-
-func update_walk_animation(dir: Vector2) -> void:
-	# Pick dominant axis so diagonal movement doesn't flicker
-	if abs(dir.x) > abs(dir.y):
-		anim.play("walk_right" if dir.x > 0 else "walk_left")
-	else:
-		anim.play("walk_down" if dir.y > 0 else "walk_up")
+	elif dir.x > 0:
+		anim.play("walk_right")
+	elif dir.x < 0:
+		anim.play("walk_left")
+	elif dir.y > 0:
+		anim.play("walk_down")
+	elif dir.y < 0:
+		anim.play("walk_up")
