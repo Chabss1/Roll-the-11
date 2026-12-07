@@ -1,0 +1,105 @@
+extends Node2D
+
+signal wave_started(wave: int)
+signal wave_cleared(wave: int)
+
+@export var enemy_scenes: Array[PackedScene] = []
+## Area (in arena coordinates) where enemies can spawn.
+@export var spawn_rect: Rect2 = Rect2(-240, -130, 480, 260)
+@export var min_distance_from_player: float = 120.0
+
+@export_group("Waves")
+@export var base_enemies: int = 4
+@export var extra_enemies_per_wave: int = 2
+## Seconds between each enemy spawn inside a wave.
+@export var spawn_interval: float = 0.8
+## Spawning pauses while this many enemies are alive.
+@export var max_alive: int = 8
+@export var first_wave_delay: float = 1.0
+## Pause after the last enemy dies, before the roll.
+@export var intermission_delay: float = 1.5
+## Optional. If assigned, a roll happens after every wave.
+@export var roll_manager: RollManager
+
+var wave: int = 0
+var _remaining_to_spawn: int = 0
+var _alive: int = 0
+var _wave_active: bool = false
+
+
+func _ready() -> void:
+	await get_tree().create_timer(first_wave_delay).timeout
+	start_next_wave()
+
+
+func start_next_wave() -> void:
+	wave += 1
+	_remaining_to_spawn = base_enemies + (wave - 1) * extra_enemies_per_wave
+	_wave_active = true
+	wave_started.emit(wave)
+	_spawn_loop()
+
+
+func _spawn_loop() -> void:
+	while _remaining_to_spawn > 0:
+		if _alive < max_alive:
+			_spawn_enemy()
+			_remaining_to_spawn -= 1
+		await get_tree().create_timer(spawn_interval).timeout
+		if not is_inside_tree():
+			return
+
+
+func _spawn_enemy() -> void:
+	var scene := _pick_enemy_scene()
+	if scene == null:
+		push_warning("Arena: enemy_scenes is empty. Add at least one scene in the Inspector.")
+		_remaining_to_spawn = 0
+		return
+
+	# Position BEFORE add_child so the enemy never exists at (0, 0) on top of the player.
+	var enemy := scene.instantiate() as Node2D
+	enemy.position = to_local(_get_random_spawn_point())
+	add_child(enemy)
+	_alive += 1
+	enemy.tree_exited.connect(_on_enemy_removed)
+
+
+func _on_enemy_removed() -> void:
+	if not is_inside_tree():
+		return
+	_alive -= 1
+	if _wave_active and _remaining_to_spawn <= 0 and _alive <= 0:
+		_wave_active = false
+		_finish_wave()
+
+
+func _finish_wave() -> void:
+	wave_cleared.emit(wave)
+	await get_tree().create_timer(intermission_delay).timeout
+	if roll_manager != null:
+		await roll_manager.spin()
+	start_next_wave()
+
+
+func _pick_enemy_scene() -> PackedScene:
+	var valid: Array[PackedScene] = []
+	for s in enemy_scenes:
+		if s != null:
+			valid.append(s)
+	if valid.is_empty():
+		return null
+	return valid.pick_random()
+
+
+func _get_random_spawn_point() -> Vector2:
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	var point := Vector2.ZERO
+	for i in 15:
+		point = to_global(Vector2(
+			randf_range(spawn_rect.position.x, spawn_rect.end.x),
+			randf_range(spawn_rect.position.y, spawn_rect.end.y)
+		))
+		if player == null or point.distance_to(player.global_position) >= min_distance_from_player:
+			return point
+	return point

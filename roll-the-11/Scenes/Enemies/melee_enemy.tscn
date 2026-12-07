@@ -305,7 +305,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"death",
-"speed": 5.0
+"speed": 7.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -347,9 +347,9 @@ script = ExtResource("1_6p2ka")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1215382542]
 position = Vector2(3, -13)
 sprite_frames = SubResource("SpriteFrames_jgjap")
-animation = &"bite"
+animation = &"death"
 autoplay = "Idle"
-frame_progress = 0.07934624
+frame_progress = 0.5535467
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=271673301]
 position = Vector2(0, -10)
