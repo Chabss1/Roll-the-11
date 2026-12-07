@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dblc6cksv5upq"]
+
+[ext_resource type="PackedScene" uid="uid://dha0jsuxxused" path="res://Scenes/Player/Player.tscn" id="1_b8w6q"]
+
+[sub_resource type="TileSet" id="TileSet_b8w6q"]
+
+[node name="Arena" type="Node2D" unique_id=652366792]
+
+[node name="CharacterBody2D" parent="." unique_id=1764581 instance=ExtResource("1_b8w6q")]
+
+[node name="TileMap" type="TileMap" parent="." unique_id=361202852]
+tile_set = SubResource("TileSet_b8w6q")
+format = 2
+layer_0/name = "ground"
+layer_1/name = "wall"
+layer_1/z_index = 1

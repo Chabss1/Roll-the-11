@@ -1,0 +1,9 @@
+63f7b34db8d8cdea90c76aacccf841ec
+::res://::1796611610
+icon.svg::CompressedTexture2D::1642151989703651177::1796611566::1796611612::1::::<><><>0<>0<>ee4a941c71221fac134dea428058ac24<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+::res://Scenes/::1796611566
+::res://Scenes/Player/::1796611566
+Player.tscn::PackedScene::7652118930902783939::1796611566::0::1::::<><><>0<>0<><>::uid://xnqad4vnyya0::::res://icon.svg
+::res://Scripts/::1796611566
+::res://Scripts/Player/::1796611566
+player.gd::GDScript::8391676396548641737::1796611566::0::1::::<>CharacterBody2D<><>0<>0<><>::
