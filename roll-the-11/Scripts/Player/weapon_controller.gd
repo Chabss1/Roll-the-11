@@ -68,11 +68,18 @@ func _aim(dir: Vector2) -> void:
 
 
 func _muzzle_position() -> Vector2:
-	if _held != null and _held.has_node("Muzzle"):
-		return (_held.get_node("Muzzle") as Node2D).global_position
-	if _held != null:
-		return _held.global_position
-	return global_position
+	if _held == null:
+		return global_position
+
+	# Prefer a node named "Muzzle", otherwise use the first Marker2D in the weapon scene.
+	var muzzle := _held.get_node_or_null("Muzzle") as Node2D
+	if muzzle == null:
+		for c in _held.get_children():
+			if c is Marker2D:
+				muzzle = c as Node2D
+				break
+
+	return muzzle.global_position if muzzle != null else _held.global_position
 
 
 func _fire(base_dir: Vector2) -> void:

@@ -6,3 +6,6 @@
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=131597562]
 texture = ExtResource("1_7tldw")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1469191414]
+position = Vector2(8, -1)

@@ -8,3 +8,4 @@ res://Scripts/Weapon/shotgun_bullets.gd
 res://Scenes/Weapons/shotgun_bullets.tscn
 res://Scripts/Weapon/blowoff.tres
 res://Scripts/Weapon/pistol_bullet.gd
+res://Scenes/Weapons/blow_off.tscn
