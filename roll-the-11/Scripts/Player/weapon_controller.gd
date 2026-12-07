@@ -1,0 +1,107 @@
+class_name WeaponController
+extends Node2D
+## Add as a child of the Player named "WeaponController".
+## The equipped weapon sits on the player, points at the mouse, and fires while you hold the button.
+
+## Where the held weapon sits relative to the player. (0, 0) = centered on the player.
+@export var hold_offset: Vector2 = Vector2.ZERO
+## Optional Input Map action for shooting. If it doesn't exist, left mouse button is used.
+@export var fire_action: StringName = &"attack"
+
+var data: WeaponData
+var _held: Node2D
+var _cooldown: float = 0.0
+var _aim_dir: Vector2 = Vector2.RIGHT
+
+
+func equip(new_data: WeaponData) -> void:
+	data = new_data
+	_cooldown = 0.0
+
+	if _held != null:
+		_held.queue_free()
+		_held = null
+
+	if data == null:
+		return
+
+	print("Equipped: ", data.display_name, " (", data.number, ")")
+
+	if data.weapon_scene != null:
+		_held = data.weapon_scene.instantiate() as Node2D
+		if _held != null:
+			_held.position = hold_offset
+			add_child(_held)
+			_aim(_aim_dir)
+
+
+func _process(delta: float) -> void:
+	if data == null:
+		return
+
+	_cooldown -= delta
+
+	# Always aim at the mouse.
+	var to_mouse := get_global_mouse_position() - global_position
+	if to_mouse.length() > 1.0:
+		_aim_dir = to_mouse.normalized()
+	_aim(_aim_dir)
+
+	# Fire only while the button is held (limited by fire rate).
+	if _wants_to_fire() and _cooldown <= 0.0:
+		_fire(_aim_dir)
+		_cooldown = 1.0 / maxf(data.fire_rate, 0.01)
+
+
+func _wants_to_fire() -> bool:
+	if InputMap.has_action(fire_action):
+		return Input.is_action_pressed(fire_action)
+	return Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+
+
+func _aim(dir: Vector2) -> void:
+	if _held == null:
+		return
+	_held.rotation = dir.angle()
+	# Flip vertically when aiming left so the gun isn't upside down.
+	_held.scale.y = -1.0 if dir.x < 0.0 else 1.0
+
+
+func _muzzle_position() -> Vector2:
+	if _held != null and _held.has_node("Muzzle"):
+		return (_held.get_node("Muzzle") as Node2D).global_position
+	if _held != null:
+		return _held.global_position
+	return global_position
+
+
+func _fire(base_dir: Vector2) -> void:
+	var count := maxi(data.projectiles, 1)
+	var spawn_pos := _muzzle_position()
+
+	for i in count:
+		var angle := 0.0
+		if count > 1:
+			angle = deg_to_rad(lerpf(-data.spread_degrees * 0.5, data.spread_degrees * 0.5, float(i) / float(count - 1)))
+
+		var p := _make_projectile()
+		p.direction = base_dir.rotated(angle)
+		p.speed = data.projectile_speed
+		p.damage = data.damage
+		p.pierce = data.pierce
+		p.radius = data.projectile_radius
+		p.color = data.projectile_color
+		p.lifetime = data.attack_range / maxf(data.projectile_speed, 1.0)
+		p.position = spawn_pos  # parent is the scene root at (0,0), so local == global
+		get_tree().current_scene.add_child(p)
+
+
+func _make_projectile() -> Projectile:
+	if data.projectile_scene != null:
+		var node := data.projectile_scene.instantiate()
+		var p := node as Projectile
+		if p != null:
+			return p
+		push_warning("WeaponController: the bullet scene's root needs projectile.gd attached (root must be an Area2D). Using a plain circle instead.")
+		node.queue_free()
+	return Projectile.new()

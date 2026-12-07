@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://baa7encaghneo"]
+
+[ext_resource type="Texture2D" uid="uid://b4157kgt0a8bt" path="res://Asset/Weapons/pistol.png" id="1_aq3ds"]
+
+[node name="Pistol" type="Node2D" unique_id=1582651610]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1715649986]
+position = Vector2(0, -3)
+texture = ExtResource("1_aq3ds")

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://m51uksmyrnyv"]
+
+[ext_resource type="Texture2D" uid="uid://dbupj2yq6vqcy" path="res://Asset/Weapons/shotgun.png" id="1_7tldw"]
+
+[node name="BlowOff" type="Node2D" unique_id=1310745708]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=131597562]
+texture = ExtResource("1_7tldw")

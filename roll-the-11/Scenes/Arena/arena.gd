@@ -20,6 +20,10 @@ signal wave_cleared(wave: int)
 @export var intermission_delay: float = 1.5
 ## Optional. If assigned, a roll happens after every wave.
 @export var roll_manager: RollManager
+## Weapon used for wave 1, before the first roll.
+@export var starting_weapon: WeaponData
+## If ticked, the player spins the roll for their first weapon before wave 1 starts.
+@export var roll_before_first_wave: bool = false
 
 var wave: int = 0
 var _remaining_to_spawn: int = 0
@@ -28,8 +32,27 @@ var _wave_active: bool = false
 
 
 func _ready() -> void:
+	_connect_weapons()
 	await get_tree().create_timer(first_wave_delay).timeout
+	if roll_before_first_wave and roll_manager != null:
+		await roll_manager.spin()
 	start_next_wave()
+
+
+func _connect_weapons() -> void:
+	var player := get_tree().get_first_node_in_group("player")
+	var controller := player.get_node_or_null("WeaponController") as WeaponController if player else null
+	if controller == null:
+		push_warning("Arena: no WeaponController found under the player. Add one named 'WeaponController'.")
+		return
+
+	if starting_weapon != null:
+		controller.equip(starting_weapon)
+	if roll_manager != null:
+		roll_manager.weapon_rolled.connect(func(_number: int, weapon: WeaponData) -> void:
+			if weapon != null:
+				controller.equip(weapon)
+		)
 
 
 func start_next_wave() -> void:

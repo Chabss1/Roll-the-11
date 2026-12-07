@@ -1,3 +1,10 @@
-res://Scripts/Player/player.gd
 res://Scenes/Arena/arena.gd
-res://Scripts/Enemies/melee_enemy.gd
+res://Scenes/Arena/arena.tscn
+res://Scenes/Weapons/pistol.tscn
+res://Scenes/Weapons/pistol_bullet.tscn
+res://Scripts/Player/weapon_controller.gd
+res://Scripts/Weapon/WeaponData.gd
+res://Scripts/Weapon/shotgun_bullets.gd
+res://Scenes/Weapons/shotgun_bullets.tscn
+res://Scripts/Weapon/blowoff.tres
+res://Scripts/Weapon/pistol_bullet.gd

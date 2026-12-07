@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cissjtvq42fir"]
+
+[ext_resource type="Texture2D" uid="uid://bnydnu0305vky" path="res://Asset/Weapons/bullet.png" id="1_2h6uo"]
+[ext_resource type="Script" uid="uid://bxw0txu656rrn" path="res://Scripts/Weapon/pistol_bullet.gd" id="1_26nlb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_26nlb"]
+radius = 8.062258
+
+[node name="Pistol_bullet" type="Area2D" unique_id=1393762612]
+script = ExtResource("1_26nlb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1839725843]
+texture = ExtResource("1_2h6uo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1465260381]
+shape = SubResource("CircleShape2D_26nlb")
+
+[node name="Detection_area" type="Area2D" parent="." unique_id=1105422893]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Detection_area" unique_id=218673754]
+shape = SubResource("CircleShape2D_26nlb")

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://ckoqhbjchumj6"]
+
+[ext_resource type="Script" uid="uid://dv2bgv6rv80j0" path="res://Scripts/Weapon/WeaponData.gd" id="1_e8rr5"]
+[ext_resource type="Texture2D" uid="uid://dbupj2yq6vqcy" path="res://Asset/Weapons/shotgun.png" id="1_vl75m"]
+[ext_resource type="PackedScene" uid="uid://cq6piyba5h7nb" path="res://Scenes/Weapons/shotgun_bullets.tscn" id="2_svr4i"]
+[ext_resource type="PackedScene" uid="uid://m51uksmyrnyv" path="res://Scenes/Weapons/blow_off.tscn" id="4_khcls"]
+
+[resource]
+script = ExtResource("1_e8rr5")
+number = 2
+icon = ExtResource("1_vl75m")
+weapon_scene = ExtResource("4_khcls")
+projectile_scene = ExtResource("2_svr4i")
+damage = 2
+fire_rate = 1.0
+projectiles = 2
+spread_degrees = 3.0
+pierce = 1
+metadata/_custom_type_script = "uid://dv2bgv6rv80j0"
