@@ -1,16 +1,27 @@
 63f7b34db8d8cdea90c76aacccf841ec
-::res://::1796613148
+::res://::1796622021
 icon.svg::CompressedTexture2D::1642151989703651177::1796611566::1796611612::1::::<><><>0<>0<>ee4a941c71221fac134dea428058ac24<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
-::res://Asset/::1796614848
+::res://Asset/::1796622488
+::res://Asset/Enemies/::1796622496
+::res://Asset/Enemies/Melee/::1796622506
+enemies-vampire_attack.png::CompressedTexture2D::1404221152218401436::1796622363::1796622509::1::::<><><>0<>0<>87c198b9c3c9888ae2c9da8c41860029<>res://.godot/imported/enemies-vampire_attack.png-7edc00b55e1274ed912037a88beed9cc.ctex::
+enemies-vampire_death.png::CompressedTexture2D::7632603134852226833::1796622363::1796622509::1::::<><><>0<>0<>34799d152447135fdf48dc45b2af48b6<>res://.godot/imported/enemies-vampire_death.png-dbca8e303c04bdec5e90608d42a20e76.ctex::
+enemies-vampire_idle.png::CompressedTexture2D::3678295089715077188::1796622363::1796622509::1::::<><><>0<>0<>98fdf1031bfd8ee575d46e2e1d6d742a<>res://.godot/imported/enemies-vampire_idle.png-86b90e5156339be98d4bd148dbdf2ebc.ctex::
+enemies-vampire_movement.png::CompressedTexture2D::4028650046528519174::1796622363::1796622509::1::::<><><>0<>0<>aa6032463b4028321e31cb278a81ed31<>res://.godot/imported/enemies-vampire_movement.png-bfa08174ee6a164f75338ca6ee6686c5.ctex::
+enemies-vampire_take_damage.png::CompressedTexture2D::6660118688241329019::1796622363::1796622509::1::::<><><>0<>0<>81a47553fe86ec0f45da1bfed55710aa<>res://.godot/imported/enemies-vampire_take_damage.png-97120192ce41939130f948b6da9d2dae.ctex::
 ::res://Asset/Player/::1796613079
 Basic Charakter Spritesheet.png::CompressedTexture2D::4927055980673154196::1796613076::1796613079::1::::<><><>0<>0<>140e00ce06abec84438721a18bb601e9<>res://.godot/imported/Basic Charakter Spritesheet.png-c1e9b16abf8424ea1cdc4ed9ce612ee2.ctex::
-::res://Asset/Tileset/::1796614850
+::res://Asset/Tileset/::1796614853
 Dungeon_Tileset.png::CompressedTexture2D::8020958845852597590::1796614850::1796614853::1::::<><><>0<>0<>10e69ab7545fdc8322c822e7d4a5384b<>res://.godot/imported/Dungeon_Tileset.png-3de6abd41a48144766244358b5bc91b3.ctex::
-::res://Scenes/::1796612225
-::res://Scenes/Arena/::1796612501
-arena.tscn::PackedScene::7252335964950425694::1796612501::0::1::::<><><>0<>0<><>::uid://dha0jsuxxused::::res://Scenes/Player/Player.tscn
-::res://Scenes/Player/::1796613885
-Player.tscn::PackedScene::7652118930902783939::1796613885::0::1::::<><><>0<>0<><>::uid://drs8xi7i8mijh::::res://Scripts/Player/player.gd<>uid://ccgx5llb5nojc::::res://Asset/Player/Basic Charakter Spritesheet.png
-::res://Scripts/::1796611566
+::res://Scenes/::1796615556
+::res://Scenes/Arena/::1796621842
+arena.tscn::PackedScene::7252335964950425694::1796621842::0::1::::<><><>0<>0<><>::uid://dha0jsuxxused::::res://Scenes/Player/Player.tscn<>uid://dmjoaxqo6e4ic::::res://Asset/Tileset/Dungeon_Tileset.png<>uid://cotog1av7cj6b::::res://Scenes/Enemies/melee_enemy.tscn
+::res://Scenes/Enemies/::1796622010
+melee_enemy.tscn::PackedScene::5795570474912051571::1796622010::0::1::::<><><>0<>0<><>::uid://c1tyn110uccg6::::res://Scripts/Enemies/melee_enemy.gd<>uid://xnqad4vnyya0::::res://icon.svg
+::res://Scenes/Player/::1796622028
+Player.tscn::PackedScene::7652118930902783939::1796622028::0::1::::<><><>0<>0<><>::uid://drs8xi7i8mijh::::res://Scripts/Player/player.gd<>uid://ccgx5llb5nojc::::res://Asset/Player/Basic Charakter Spritesheet.png
+::res://Scripts/::1796621913
+::res://Scripts/Enemies/::1796621916
+melee_enemy.gd::GDScript::6638456309384050659::1796622228::0::1::::<>CharacterBody2D<><>0<>0<><>::
 ::res://Scripts/Player/::1796611566
-player.gd::GDScript::8391676396548641737::1796613454::0::1::::<>CharacterBody2D<><>0<>0<><>::
+player.gd::GDScript::8391676396548641737::1796622214::0::1::::<>CharacterBody2D<><>0<>0<><>::
