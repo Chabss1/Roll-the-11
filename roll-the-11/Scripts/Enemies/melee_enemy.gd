@@ -14,12 +14,25 @@ enum State { CHASE, ATTACK, COOLDOWN, DEAD }
 ## Total seconds the bite attack lasts (roughly the full bite animation length).
 ## Must be >= bite_hit_delay.
 @export var bite_duration: float = 0.6
+## How far (pixels) the sprite jitters when the enemy is hit, and for how long.
+@export var hit_shake_strength: float = 3.0
+@export var hit_shake_duration: float = 0.15
+## Camera shake when this enemy is hit / killed (pixels), and how long it lasts.
+@export var hit_camera_shake: float = 1.5
+@export var death_camera_shake: float = 3.5
+@export var camera_shake_duration: float = 0.15
+## Knockback when hit: starting push speed (pixels/s) and how fast it fades (pixels/s per second).
+@export var knockback_strength: float = 220.0
+@export var knockback_decay: float = 900.0
 ## Prints position and distance on every bite. Turn off once the mystery damage is found.
 @export var debug_bite_log: bool = true
 
 var health: int
 var state: State = State.CHASE
 var player: Node2D = null
+var _shake_tween: Tween
+var _knockback: Vector2 = Vector2.ZERO
+var _anim_rest_pos: Vector2
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -28,6 +41,7 @@ func _ready() -> void:
 	health = max_health
 	add_to_group("enemies")
 	player = get_tree().get_first_node_in_group("player") as Node2D
+	_anim_rest_pos = anim.position
 
 	# Looping animations never emit animation_finished, so force these off.
 	_set_no_loop("bite")
@@ -39,9 +53,13 @@ func _ready() -> void:
 	_play_if_exists("walk")
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	# Knockback fades out over time and is added on top of normal movement.
+	var kb := _knockback
+	_knockback = _knockback.move_toward(Vector2.ZERO, knockback_decay * delta)
+
 	if state != State.CHASE:
-		velocity = Vector2.ZERO
+		velocity = kb
 		move_and_slide()
 		return
 
@@ -59,7 +77,7 @@ func _physics_process(_delta: float) -> void:
 		return
 
 	if dist > 1.0:
-		velocity = to_player.normalized() * speed
+		velocity = to_player.normalized() * speed + kb
 		move_and_slide()
 		_update_walk_anim(to_player)
 
@@ -138,12 +156,17 @@ func _update_walk_anim(dir: Vector2) -> void:
 		anim.play("walk")
 
 
-func take_damage(amount: int) -> void:
+## hit_from = world position the hit came from (bullet / explosion). Used for knockback direction.
+func take_damage(amount: int, hit_from: Vector2 = Vector2.INF) -> void:
 	if state == State.DEAD:
 		return
 
 	health -= amount
 	anim.modulate = Color(1.0, 0.3, 0.3)
+	_shake()
+	_apply_knockback(hit_from)
+	var cam_strength := death_camera_shake if health <= 0 else hit_camera_shake
+	get_tree().call_group("camera_shake", "shake", cam_strength, camera_shake_duration)
 
 	if health <= 0:
 		state = State.DEAD
@@ -161,7 +184,42 @@ func take_damage(amount: int) -> void:
 		anim.modulate = Color.WHITE
 
 
+# ---------- hit knockback ----------
+
+func _apply_knockback(hit_from: Vector2) -> void:
+	var origin := hit_from
+	if not origin.is_finite():
+		# No source given: push away from the player.
+		origin = player.global_position if is_instance_valid(player) else global_position
+
+	var dir := global_position - origin
+	if dir.length() < 0.1:
+		dir = Vector2.RIGHT.rotated(randf() * TAU)
+	_knockback = dir.normalized() * knockback_strength
+
+
+# ---------- hit shake ----------
+
+func _shake() -> void:
+	# Shake only the sprite (not the body) so collisions and movement aren't affected.
+	if _shake_tween != null and _shake_tween.is_valid():
+		_shake_tween.kill()
+
+	var steps := 6
+	var step_time := hit_shake_duration / steps
+	_shake_tween = create_tween()
+	for i in steps:
+		var falloff := 1.0 - float(i) / float(steps)  # shake settles down
+		var jitter := Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * hit_shake_strength * falloff
+		_shake_tween.tween_property(anim, "position", _anim_rest_pos + jitter, step_time)
+	_shake_tween.tween_property(anim, "position", _anim_rest_pos, step_time)
+
+
 # ---------- helpers ----------
+
+func is_dead() -> bool:
+	return state == State.DEAD
+
 
 func _set_no_loop(anim_name: StringName) -> void:
 	if anim.sprite_frames != null and anim.sprite_frames.has_animation(anim_name):

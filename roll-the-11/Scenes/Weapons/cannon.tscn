@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://0sffx6kyjetd"]
+
+[ext_resource type="Texture2D" uid="uid://w4titnfocn4b" path="res://Asset/Weapons/heavy_cannon.png" id="1_b4h6y"]
+
+[node name="cannon" type="Node2D" unique_id=1195535294]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1030501380]
+position = Vector2(0, -6)
+texture = ExtResource("1_b4h6y")
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=345658625]
+position = Vector2(8, -7)

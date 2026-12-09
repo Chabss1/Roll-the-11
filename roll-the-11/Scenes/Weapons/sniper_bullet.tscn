@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dxmatynvm14kl"]
+
+[ext_resource type="Texture2D" uid="uid://cabg1l31gq3th" path="res://Asset/Weapons/sniper_bullet.png" id="1_1x3mh"]
+[ext_resource type="Script" uid="uid://bxw0txu656rrn" path="res://Scripts/Weapon/pistol_bullet.gd" id="1_5yhct"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5yhct"]
+radius = 1.9999489
+height = 9.999744
+
+[node name="sniper_bullet" type="Area2D" unique_id=1609047329]
+script = ExtResource("1_5yhct")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=405101859]
+texture = ExtResource("1_1x3mh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=113515822]
+position = Vector2(2, 0)
+rotation = 1.5779485
+shape = SubResource("CapsuleShape2D_5yhct")

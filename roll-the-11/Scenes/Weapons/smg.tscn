@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c7q744kcntglq"]
+
+[ext_resource type="Texture2D" uid="uid://rkenus66plq6" path="res://Asset/Weapons/rapid_fire.png" id="1_t4xem"]
+
+[node name="SMG" type="Node2D" unique_id=1364236315]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1043315875]
+position = Vector2(0, -6)
+texture = ExtResource("1_t4xem")
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=43957369]
+position = Vector2(8, -8)

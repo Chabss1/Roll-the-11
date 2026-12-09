@@ -57,7 +57,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemies") and body.has_method("take_damage"):
 		if body.has_method("is_dead") and body.is_dead():
 			return
-		body.take_damage(damage)
+		body.take_damage(damage, global_position)
 		if pierce <= 0:
 			queue_free()
 		else:

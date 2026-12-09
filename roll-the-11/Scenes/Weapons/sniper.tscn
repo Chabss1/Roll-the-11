@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cxop77nnhlguu"]
+
+[ext_resource type="Texture2D" uid="uid://k6aruik0art4" path="res://Asset/Weapons/sniper.png" id="1_hfjfm"]
+
+[node name="Sniper" type="Node2D" unique_id=867701626]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1723012380]
+position = Vector2(0, -5)
+texture = ExtResource("1_hfjfm")
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=1175535787]
+position = Vector2(8, -5)

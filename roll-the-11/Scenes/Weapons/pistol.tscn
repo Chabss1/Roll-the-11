@@ -8,5 +8,5 @@
 position = Vector2(0, -3)
 texture = ExtResource("1_aq3ds")
 
-[node name="Marker2D" type="Marker2D" parent="." unique_id=2124458288]
+[node name="Muzzle" type="Marker2D" parent="." unique_id=2124458288]
 position = Vector2(8, -5)

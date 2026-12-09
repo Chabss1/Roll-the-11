@@ -7,12 +7,10 @@
 [ext_resource type="Script" uid="uid://cvs6804mrdf1r" path="res://Scripts/Arena/roll_manager.gd" id="5_t7yvt"]
 [ext_resource type="Script" uid="uid://dv2bgv6rv80j0" path="res://Scripts/Weapon/WeaponData.gd" id="6_qnyor"]
 [ext_resource type="Resource" uid="uid://c71y2uyioqf45" path="res://Scripts/Weapon/pistol.tres" id="7_fsjwy"]
-[ext_resource type="Texture2D" uid="uid://b4157kgt0a8bt" path="res://Asset/Weapons/pistol.png" id="8_nmnh2"]
-[ext_resource type="Texture2D" uid="uid://dbupj2yq6vqcy" path="res://Asset/Weapons/shotgun.png" id="8_vgwd8"]
-[ext_resource type="PackedScene" uid="uid://cissjtvq42fir" path="res://Scenes/Weapons/pistol_bullet.tscn" id="9_87vak"]
-[ext_resource type="PackedScene" uid="uid://cq6piyba5h7nb" path="res://Scenes/Weapons/shotgun_bullets.tscn" id="9_xt8pn"]
-[ext_resource type="PackedScene" uid="uid://m51uksmyrnyv" path="res://Scenes/Weapons/blow_off.tscn" id="10_pa1tb"]
-[ext_resource type="PackedScene" uid="uid://baa7encaghneo" path="res://Scenes/Weapons/pistol.tscn" id="10_vgng5"]
+[ext_resource type="Resource" uid="uid://ckoqhbjchumj6" path="res://Scripts/Weapon/blowoff.tres" id="8_xt8pn"]
+[ext_resource type="Resource" uid="uid://b84am26j0l56x" path="res://Scripts/Weapon/smg.tres" id="9_pa1tb"]
+[ext_resource type="Resource" uid="uid://buyg0xp8mhyw7" path="res://Scripts/Weapon/sniper.tres" id="10_nmnh2"]
+[ext_resource type="Resource" uid="uid://begi6h1fhkrrj" path="res://Scripts/Weapon/cannon.tres" id="20_d81lm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6o3nl"]
 texture = ExtResource("2_fp5lk")
@@ -139,29 +137,6 @@ texture = ExtResource("2_fp5lk")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_6o3nl")
 
-[sub_resource type="Resource" id="Resource_wbi20"]
-script = ExtResource("6_qnyor")
-display_name = "Pew"
-icon = ExtResource("8_nmnh2")
-weapon_scene = ExtResource("10_vgng5")
-projectile_scene = ExtResource("9_87vak")
-fire_rate = 5.0
-metadata/_custom_type_script = "uid://dv2bgv6rv80j0"
-
-[sub_resource type="Resource" id="Resource_nmnh2"]
-script = ExtResource("6_qnyor")
-number = 2
-display_name = "BlowOff"
-icon = ExtResource("8_vgwd8")
-weapon_scene = ExtResource("10_pa1tb")
-projectile_scene = ExtResource("9_xt8pn")
-damage = 2
-fire_rate = 1.0
-projectiles = 2
-spread_degrees = 3.0
-pierce = 1
-metadata/_custom_type_script = "uid://dv2bgv6rv80j0"
-
 [node name="Arena" type="Node2D" unique_id=652366792 node_paths=PackedStringArray("roll_manager")]
 script = ExtResource("1_rm3sm")
 enemy_scenes = Array[PackedScene]([ExtResource("3_6o3nl")])
@@ -181,4 +156,4 @@ layer_1/tile_data = PackedInt32Array(-589839, 65536, 0, -589838, 131072, 0, -589
 
 [node name="RollManager" type="Node2D" parent="." unique_id=1645079006]
 script = ExtResource("5_t7yvt")
-weapons = Array[ExtResource("6_qnyor")]([SubResource("Resource_wbi20"), SubResource("Resource_nmnh2")])
+weapons = Array[ExtResource("6_qnyor")]([ExtResource("7_fsjwy"), ExtResource("8_xt8pn"), ExtResource("9_pa1tb"), ExtResource("10_nmnh2"), ExtResource("20_d81lm")])

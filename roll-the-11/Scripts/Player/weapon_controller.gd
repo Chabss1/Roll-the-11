@@ -8,7 +8,11 @@ extends Node2D
 ## Optional Input Map action for shooting. If it doesn't exist, left mouse button is used.
 @export var fire_action: StringName = &"attack"
 
+## Prints the real time between shots. Use it to check fire rates, then turn it off.
+@export var debug_fire_log: bool = true
+
 var data: WeaponData
+var _last_shot_ms: int = 0
 var _held: Node2D
 var _cooldown: float = 0.0
 var _aim_dir: Vector2 = Vector2.RIGHT
@@ -16,7 +20,10 @@ var _aim_dir: Vector2 = Vector2.RIGHT
 
 func equip(new_data: WeaponData) -> void:
 	data = new_data
-	_cooldown = 0.0
+	# Keep the remaining cooldown so swapping weapons can't be used to skip it,
+	# but never wait longer than the new weapon's own interval.
+	if data != null:
+		_cooldown = minf(_cooldown, 1.0 / maxf(data.fire_rate, 0.01))
 
 	if _held != null:
 		_held.queue_free()
@@ -51,6 +58,10 @@ func _process(delta: float) -> void:
 	if _wants_to_fire() and _cooldown <= 0.0:
 		_fire(_aim_dir)
 		_cooldown = 1.0 / maxf(data.fire_rate, 0.01)
+		# if debug_fire_log:
+		# 	var now := Time.get_ticks_msec()
+		# 	print("FIRE | ", data.display_name, " (", data.number, ") | fire_rate: ", data.fire_rate, " | expected gap: ", snappedf(_cooldown, 0.01), "s | actual gap: ", snappedf((now - _last_shot_ms) / 1000.0, 0.01), "s")
+		# 	_last_shot_ms = now
 
 
 func _wants_to_fire() -> bool:

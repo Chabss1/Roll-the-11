@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://b84am26j0l56x"]
+
+[ext_resource type="Script" uid="uid://dv2bgv6rv80j0" path="res://Scripts/Weapon/WeaponData.gd" id="1_bnx8h"]
+[ext_resource type="Texture2D" uid="uid://rkenus66plq6" path="res://Asset/Weapons/rapid_fire.png" id="1_nygej"]
+[ext_resource type="PackedScene" uid="uid://shtcwu0supuh" path="res://Scenes/Weapons/smg_bullet.tscn" id="2_tteha"]
+[ext_resource type="PackedScene" uid="uid://c7q744kcntglq" path="res://Scenes/Weapons/smg.tscn" id="4_qktig"]
+
+[resource]
+script = ExtResource("1_bnx8h")
+number = 5
+icon = ExtResource("1_nygej")
+weapon_scene = ExtResource("4_qktig")
+projectile_scene = ExtResource("2_tteha")
+fire_rate = 8.0
+projectile_speed = 500.0
+metadata/_custom_type_script = "uid://dv2bgv6rv80j0"

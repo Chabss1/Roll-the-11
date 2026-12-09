@@ -7,7 +7,7 @@
 
 [resource]
 script = ExtResource("1_e8rr5")
-number = 2
+number = 3
 icon = ExtResource("1_vl75m")
 weapon_scene = ExtResource("4_khcls")
 projectile_scene = ExtResource("2_svr4i")
@@ -15,5 +15,4 @@ damage = 2
 fire_rate = 1.0
 projectiles = 2
 spread_degrees = 3.0
-pierce = 1
 metadata/_custom_type_script = "uid://dv2bgv6rv80j0"

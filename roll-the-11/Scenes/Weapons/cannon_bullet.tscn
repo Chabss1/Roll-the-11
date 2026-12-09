@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bhdsbob23bb3q"]
+
+[ext_resource type="Texture2D" uid="uid://dyqfmki51k3an" path="res://Asset/Weapons/cannonball.png" id="1_ntwe7"]
+[ext_resource type="Script" uid="uid://xa31ipiqi5v0" path="res://Scripts/Weapon/cannon_bullet.gd" id="1_nuf60"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nuf60"]
+radius = 4.0
+
+[node name="cannon_bullet" type="Area2D" unique_id=1075620733]
+script = ExtResource("1_nuf60")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1265636085]
+texture = ExtResource("1_ntwe7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1035516987]
+shape = SubResource("CircleShape2D_nuf60")

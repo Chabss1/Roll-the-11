@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://buyg0xp8mhyw7"]
+
+[ext_resource type="Texture2D" uid="uid://k6aruik0art4" path="res://Asset/Weapons/sniper.png" id="1_dhwoc"]
+[ext_resource type="Script" uid="uid://dv2bgv6rv80j0" path="res://Scripts/Weapon/WeaponData.gd" id="1_w1oru"]
+[ext_resource type="PackedScene" uid="uid://dxmatynvm14kl" path="res://Scenes/Weapons/sniper_bullet.tscn" id="2_vcaag"]
+[ext_resource type="PackedScene" uid="uid://cxop77nnhlguu" path="res://Scenes/Weapons/sniper.tscn" id="4_7d3sv"]
+
+[resource]
+script = ExtResource("1_w1oru")
+number = 7
+display_name = "Sniper"
+icon = ExtResource("1_dhwoc")
+weapon_scene = ExtResource("4_7d3sv")
+projectile_scene = ExtResource("2_vcaag")
+damage = 5
+fire_rate = 3.0
+projectile_speed = 500.0
+pierce = 2
+metadata/_custom_type_script = "uid://dv2bgv6rv80j0"

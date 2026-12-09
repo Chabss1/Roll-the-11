@@ -49,6 +49,7 @@ func update_animation(dir: Vector2) -> void:
 
 
 func take_damage(amount: int = 1) -> void:
+	get_tree().call_group("camera_shake", "shake", 4.0, 0.2)
 	if debug_damage_log:
 		print("--- Player.take_damage(", amount, ") called. can_take: ", _can_take_damage, " hp: ", current_health)
 		print_stack() # shows exactly which function called this
@@ -80,7 +81,7 @@ func take_damage(amount: int = 1) -> void:
 		if has_node("DetectionArea"):
 			for body in $DetectionArea.get_overlapping_bodies():
 				if body.is_in_group("enemies"):
-					take_damage(1)
+					take_damage()
 					break
 
 
