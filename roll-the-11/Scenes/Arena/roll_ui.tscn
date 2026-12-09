@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://0fwhktsk0fya"]
+
+[ext_resource type="Script" uid="uid://s3wa35ctuytb" path="res://Scripts/Arena/roll_ui.gd" id="1_hh87h"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_die"]
+bg_color = Color(0.96, 0.96, 0.98, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.1, 0.1, 0.18, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[node name="RollUI" type="CanvasLayer" unique_id=443606950]
+layer = 10
+script = ExtResource("1_hh87h")
+
+[node name="Root" type="Control" parent="." unique_id=560707118]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dim" type="ColorRect" parent="Root" unique_id=1008866746]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.5)
+
+[node name="Center" type="CenterContainer" parent="Root" unique_id=650836957]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Box" type="VBoxContainer" parent="Root/Center" unique_id=1341921975]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Title" type="Label" parent="Root/Center/Box" unique_id=293689263]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24
+text = "ROLLING..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Die" type="PanelContainer" parent="Root/Center/Box" unique_id=118743766]
+custom_minimum_size = Vector2(110, 110)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_die")
+
+[node name="Number" type="Label" parent="Root/Center/Box/Die" unique_id=365852618]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1, 0.1, 0.18, 1)
+theme_override_font_sizes/font_size = 64
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Root/Center/Box" unique_id=1765584004]
+texture_filter = 1
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WeaponName" type="Label" parent="Root/Center/Box" unique_id=761275263]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+vertical_alignment = 1

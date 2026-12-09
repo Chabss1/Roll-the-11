@@ -8,6 +8,7 @@
 [resource]
 script = ExtResource("1_e8rr5")
 number = 3
+display_name = "BLOWOFF"
 icon = ExtResource("1_vl75m")
 weapon_scene = ExtResource("4_khcls")
 projectile_scene = ExtResource("2_svr4i")

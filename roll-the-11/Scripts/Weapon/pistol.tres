@@ -7,7 +7,7 @@
 
 [resource]
 script = ExtResource("1_2nfjl")
-display_name = "Pew"
+display_name = "PEW"
 icon = ExtResource("1_m3w5w")
 weapon_scene = ExtResource("4_doagl")
 projectile_scene = ExtResource("2_f0fml")

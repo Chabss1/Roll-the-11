@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dblc6cksv5upq"]
 
 [ext_resource type="PackedScene" uid="uid://dha0jsuxxused" path="res://Scenes/Player/Player.tscn" id="1_b8w6q"]
-[ext_resource type="Script" uid="uid://da5it76i6naqm" path="res://Scenes/Arena/arena.gd" id="1_rm3sm"]
+[ext_resource type="Script" uid="uid://da5it76i6naqm" path="res://Scripts/Arena/arena.gd" id="1_rm3sm"]
 [ext_resource type="Texture2D" uid="uid://dmjoaxqo6e4ic" path="res://Asset/Tileset/Dungeon_Tileset.png" id="2_fp5lk"]
 [ext_resource type="PackedScene" uid="uid://cotog1av7cj6b" path="res://Scenes/Enemies/melee_enemy.tscn" id="3_6o3nl"]
 [ext_resource type="Script" uid="uid://cvs6804mrdf1r" path="res://Scripts/Arena/roll_manager.gd" id="5_t7yvt"]
@@ -10,6 +10,7 @@
 [ext_resource type="Resource" uid="uid://ckoqhbjchumj6" path="res://Scripts/Weapon/blowoff.tres" id="8_xt8pn"]
 [ext_resource type="Resource" uid="uid://b84am26j0l56x" path="res://Scripts/Weapon/smg.tres" id="9_pa1tb"]
 [ext_resource type="Resource" uid="uid://buyg0xp8mhyw7" path="res://Scripts/Weapon/sniper.tres" id="10_nmnh2"]
+[ext_resource type="PackedScene" uid="uid://0fwhktsk0fya" path="res://Scenes/Arena/roll_ui.tscn" id="11_xt8pn"]
 [ext_resource type="Resource" uid="uid://begi6h1fhkrrj" path="res://Scripts/Weapon/cannon.tres" id="20_d81lm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6o3nl"]
@@ -157,3 +158,6 @@ layer_1/tile_data = PackedInt32Array(-589839, 65536, 0, -589838, 131072, 0, -589
 [node name="RollManager" type="Node2D" parent="." unique_id=1645079006]
 script = ExtResource("5_t7yvt")
 weapons = Array[ExtResource("6_qnyor")]([ExtResource("7_fsjwy"), ExtResource("8_xt8pn"), ExtResource("9_pa1tb"), ExtResource("10_nmnh2"), ExtResource("20_d81lm")])
+
+[node name="RollUI" parent="." unique_id=443606950 node_paths=PackedStringArray("roll_manager") instance=ExtResource("11_xt8pn")]
+roll_manager = NodePath("../RollManager")
