@@ -6,6 +6,8 @@ enum State { CHASE, ATTACK, COOLDOWN, DEAD }
 ## Distance (origin to origin) at which the enemy starts a bite.
 @export var bite_range: float = 20.0
 @export var damage: int = 1
+## Points the player gets for killing this enemy.
+@export var score_value: int = 10
 @export var max_health: int = 3
 @export var attack_cooldown: float = 0.5
 ## Seconds after the bite animation starts until damage is applied.
@@ -100,14 +102,14 @@ func _start_bite() -> void:
 
 	# Timer-based attack: does not depend on animation_finished or FPS,
 	# so the enemy can never get stuck in ATTACK.
-	await get_tree().create_timer(bite_hit_delay).timeout
+	await get_tree().create_timer(bite_hit_delay, false).timeout
 	if not is_inside_tree() or state != State.ATTACK:
 		return
 	_apply_bite_damage()
 
 	var remaining := maxf(bite_duration - bite_hit_delay, 0.0)
 	if remaining > 0.0:
-		await get_tree().create_timer(remaining).timeout
+		await get_tree().create_timer(remaining, false).timeout
 	if not is_inside_tree() or state != State.ATTACK:
 		return
 	_enter_cooldown()
@@ -141,7 +143,7 @@ func _enter_cooldown() -> void:
 	if not _play_if_exists("Idle") and not _play_if_exists("idle"):
 		anim.stop() # no idle animation, so freeze instead of looking stuck on a bite frame
 
-	await get_tree().create_timer(attack_cooldown).timeout
+	await get_tree().create_timer(attack_cooldown, false).timeout
 
 	if not is_inside_tree() or state == State.DEAD:
 		return
@@ -170,6 +172,7 @@ func take_damage(amount: int, hit_from: Vector2 = Vector2.INF) -> void:
 
 	if health <= 0:
 		state = State.DEAD
+		get_tree().call_group("game_stats", "add_kill", score_value)
 		velocity = Vector2.ZERO
 		$CollisionShape2D.set_deferred("disabled", true)
 		anim.modulate = Color.WHITE
@@ -179,7 +182,7 @@ func take_damage(amount: int, hit_from: Vector2 = Vector2.INF) -> void:
 			queue_free()
 		return
 
-	await get_tree().create_timer(0.1).timeout
+	await get_tree().create_timer(0.1, false).timeout
 	if is_inside_tree() and state != State.DEAD:
 		anim.modulate = Color.WHITE
 

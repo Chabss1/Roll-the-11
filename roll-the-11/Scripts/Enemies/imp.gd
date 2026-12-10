@@ -3,20 +3,22 @@ extends CharacterBody2D
 
 enum State { MOVE, SHOOT, DEAD }
 
-
+## The fireball scene (root = Area2D with fireball.gd).
 @export var fireball_scene: PackedScene
 @export var speed: float = 70.0
-
+## Starts shooting when the player is closer than this.
 @export var shoot_range: float = 220.0
-
+## Backs away if the player gets closer than this.
 @export var keep_distance: float = 110.0
 @export var max_health: int = 2
 @export var damage: int = 1
-
+## Points the player gets for killing this enemy.
+@export var score_value: int = 15
+## Seconds between shots.
 @export var attack_cooldown: float = 1.5
-
+## Seconds after the attack animation starts until the fireball is released.
 @export var shoot_delay: float = 0.35
-
+## Total seconds the attack lasts (roughly the attack animation length). Must be >= shoot_delay.
 @export var shoot_duration: float = 0.6
 @export var fireball_speed: float = 160.0
 @export var fireball_lifetime: float = 4.0
@@ -118,14 +120,14 @@ func _start_shoot() -> void:
 	_play(ANIM_ATTACK, true)
 
 	# Timer-based, so the imp can never get stuck in SHOOT.
-	await get_tree().create_timer(shoot_delay).timeout
+	await get_tree().create_timer(shoot_delay, false).timeout
 	if not is_inside_tree() or state != State.SHOOT:
 		return
 	_fire()
 
 	var rest := maxf(shoot_duration - shoot_delay, 0.0)
 	if rest > 0.0:
-		await get_tree().create_timer(rest).timeout
+		await get_tree().create_timer(rest, false).timeout
 		if not is_inside_tree() or state != State.SHOOT:
 			return
 
@@ -166,7 +168,7 @@ func _on_anim_finished() -> void:
 		queue_free()
 
 
-# hit_from = world position the hit came from (bullet / explosion), used for knockback direction.
+## hit_from = world position the hit came from (bullet / explosion), used for knockback direction.
 func take_damage(amount: int, hit_from: Vector2 = Vector2.INF) -> void:
 	if state == State.DEAD:
 		return
@@ -180,6 +182,7 @@ func take_damage(amount: int, hit_from: Vector2 = Vector2.INF) -> void:
 
 	if health <= 0:
 		state = State.DEAD
+		get_tree().call_group("game_stats", "add_kill", score_value)
 		velocity = Vector2.ZERO
 		$CollisionShape2D.set_deferred("disabled", true)
 		anim.modulate = Color.WHITE
@@ -187,7 +190,7 @@ func take_damage(amount: int, hit_from: Vector2 = Vector2.INF) -> void:
 			queue_free()
 		return
 
-	await get_tree().create_timer(0.1).timeout
+	await get_tree().create_timer(0.1, false).timeout
 	if is_inside_tree() and state != State.DEAD:
 		anim.modulate = Color.WHITE
 

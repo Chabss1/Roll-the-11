@@ -1,11 +1,6 @@
 extends CanvasLayer
-## Game over screen with score and time survived.
-## Attach to the ROOT (GameOverMenu) of game_over_menu.tscn.
-## It finds the player by the "player" group and listens for its "died" signal.
 
-## The main menu scene to go back to.
-@export var main_menu_scene: PackedScene
-## Seconds to wait after the player dies before the screen appears.
+@export_file("*.tscn") var main_menu_scene_path: String = "res://Scenes/UI/title_screen.tscn"
 @export var show_delay: float = 0.8
 
 @onready var _root: Control = $Root
@@ -73,4 +68,7 @@ func _on_retry_pressed() -> void:
 
 func _on_main_menu_pressed() -> void:
 	get_tree().paused = false
-	get_tree().change_scene_to_packed(main_menu_scene)
+	if main_menu_scene_path.is_empty() or not ResourceLoader.exists(main_menu_scene_path):
+		push_warning("GameOverMenu: invalid main menu scene path '%s'." % main_menu_scene_path)
+		return
+	get_tree().change_scene_to_file(main_menu_scene_path)

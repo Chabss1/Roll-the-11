@@ -1,5 +1,6 @@
 extends CanvasLayer
-@export  var main_menu_scene: PackedScene
+
+@export_file("*.tscn") var main_menu_scene_path: String = "res://Scenes/UI/title_screen.tscn"
 
 @onready var _root: Control = $Root
 @onready var _resume_button: Button = $Root/Center/Box/ResumeButton
@@ -52,4 +53,7 @@ func _on_restart_pressed() -> void:
 
 func _on_main_menu_pressed() -> void:
 	get_tree().paused = false
-	get_tree().change_scene_to_packed(main_menu_scene)
+	if main_menu_scene_path.is_empty() or not ResourceLoader.exists(main_menu_scene_path):
+		push_warning("PauseMenu: invalid main menu scene path '%s'." % main_menu_scene_path)
+		return
+	get_tree().change_scene_to_file(main_menu_scene_path)
