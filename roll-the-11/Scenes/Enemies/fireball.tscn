@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dh8krj8e2id2y"]
+
+[ext_resource type="Texture2D" uid="uid://cyik2aptxmqbs" path="res://Asset/Enemies/Ranged/fireball.png" id="1_vrmbb"]
+[ext_resource type="Script" uid="uid://dxfhp1v4wj8mj" path="res://Scripts/Enemies/fireball.gd" id="1_vvw1v"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vvw1v"]
+radius = 3.1622777
+
+[node name="Fireball" type="Area2D" unique_id=1969332724]
+script = ExtResource("1_vvw1v")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1437354555]
+position = Vector2(9.313226e-10, -4)
+rotation = 0.0038774014
+texture = ExtResource("1_vrmbb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1090797674]
+position = Vector2(0, -3)
+shape = SubResource("CircleShape2D_vvw1v")
