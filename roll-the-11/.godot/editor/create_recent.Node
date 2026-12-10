@@ -1,4 +1,6 @@
 Node2D
+TileMap
+TileMapLayer
 Button
 TextureButton
 TextureRect
@@ -10,5 +12,3 @@ AnimatedSprite2D
 CharacterBody2D
 CanvasLayer
 Marker2D
-TileMap
-Camera2D

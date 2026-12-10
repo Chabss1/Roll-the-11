@@ -72,8 +72,5 @@ func _on_retry_pressed() -> void:
 
 
 func _on_main_menu_pressed() -> void:
-	if main_menu_scene.is_empty():
-		push_warning("GameOverMenu: set the Main Menu Scene in the Inspector.")
-		return
 	get_tree().paused = false
 	get_tree().change_scene_to_packed(main_menu_scene)

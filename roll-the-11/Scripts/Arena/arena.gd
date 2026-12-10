@@ -5,7 +5,7 @@ signal wave_cleared(wave: int)
 
 @export var enemy_scenes: Array[PackedScene] = []
 ## Area (in arena coordinates) where enemies can spawn.
-@export var spawn_rect: Rect2 = Rect2(-240, -130, 480, 260)
+@export var spawn_rect: Rect2 = Rect2(32, 32, 456, 256)
 @export var min_distance_from_player: float = 120.0
 
 @export_group("Waves")
@@ -29,6 +29,8 @@ var wave: int = 0
 var _remaining_to_spawn: int = 0
 var _alive: int = 0
 var _wave_active: bool = false
+
+@onready var tile_map: Node2D = get_node_or_null("TileMap")
 
 
 func _ready() -> void:
@@ -118,11 +120,30 @@ func _pick_enemy_scene() -> PackedScene:
 func _get_random_spawn_point() -> Vector2:
 	var player := get_tree().get_first_node_in_group("player") as Node2D
 	var point := Vector2.ZERO
-	for i in 15:
+	for i in 20:
 		point = to_global(Vector2(
 			randf_range(spawn_rect.position.x, spawn_rect.end.x),
 			randf_range(spawn_rect.position.y, spawn_rect.end.y)
 		))
-		if player == null or point.distance_to(player.global_position) >= min_distance_from_player:
+		var far_enough := player == null or point.distance_to(player.global_position) >= min_distance_from_player
+		if far_enough and not _is_on_wall(point):
 			return point
 	return point
+
+
+func _is_on_wall(global_pos: Vector2) -> bool:
+	if tile_map == null:
+		return false
+	if tile_map is TileMapLayer:
+		var layer := tile_map as TileMapLayer
+		var cell := layer.local_to_map(layer.to_local(global_pos))
+		var tile_data := layer.get_cell_tile_data(cell)
+		return tile_data == null or tile_data.get_collision_polygons_count(0) > 0
+	if tile_map is TileMap:
+		var tm := tile_map as TileMap
+		for layer_idx in tm.get_layers_count():
+			var cell := tm.local_to_map(tm.to_local(global_pos))
+			var tile_data := tm.get_cell_tile_data(layer_idx, cell)
+			if tile_data != null and tile_data.get_collision_polygons_count(0) > 0:
+				return true
+	return false
