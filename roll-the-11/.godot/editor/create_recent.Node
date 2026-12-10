@@ -1,3 +1,4 @@
+Node2D
 Button
 TextureButton
 TextureRect
@@ -9,6 +10,5 @@ AnimatedSprite2D
 CharacterBody2D
 CanvasLayer
 Marker2D
-Node2D
 TileMap
 Camera2D

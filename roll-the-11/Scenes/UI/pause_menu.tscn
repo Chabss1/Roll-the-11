@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://dfdhjh88fdiaa"]
+
+[ext_resource type="Script" uid="uid://656j5nl7uwdt" path="res://Scripts/UI/pause_menu.gd" id="1_8rf44"]
+[ext_resource type="PackedScene" uid="uid://75yh2pcdl3ip" path="res://Scenes/UI/title_screen.tscn" id="2_r2i2h"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1901607710]
+process_mode = 3
+layer = 20
+script = ExtResource("1_8rf44")
+main_menu_scene = ExtResource("2_r2i2h")
+
+[node name="Root" type="Control" parent="." unique_id=69486824]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Root" unique_id=1473647398]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Center" type="CenterContainer" parent="Root" unique_id=862724673]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Box" type="VBoxContainer" parent="Root/Center" unique_id=1127661346]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Title" type="Label" parent="Root/Center/Box" unique_id=527492140]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 48
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="Root/Center/Box" unique_id=30922226]
+custom_minimum_size = Vector2(240, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Resume"
+
+[node name="RestartButton" type="Button" parent="Root/Center/Box" unique_id=937143805]
+custom_minimum_size = Vector2(240, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Restart"
+
+[node name="MainMenuButton" type="Button" parent="Root/Center/Box" unique_id=1819950051]
+custom_minimum_size = Vector2(240, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Main Menu"

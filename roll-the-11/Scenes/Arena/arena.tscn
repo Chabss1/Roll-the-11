@@ -13,6 +13,10 @@
 [ext_resource type="Resource" uid="uid://buyg0xp8mhyw7" path="res://Scripts/Weapon/sniper.tres" id="10_nmnh2"]
 [ext_resource type="PackedScene" uid="uid://0fwhktsk0fya" path="res://Scenes/Arena/roll_ui.tscn" id="11_xt8pn"]
 [ext_resource type="PackedScene" uid="uid://cbuirbtbc4da6" path="res://Scenes/Player/health_bar.tscn" id="14_87vak"]
+[ext_resource type="Script" uid="uid://qm1em38ix4lo" path="res://Scripts/Arena/game_stats.gd" id="15_vgng5"]
+[ext_resource type="PackedScene" uid="uid://dn60cxyjqpffn" path="res://Scenes/UI/game_over_menu.tscn" id="16_lrmtw"]
+[ext_resource type="PackedScene" uid="uid://75yh2pcdl3ip" path="res://Scenes/UI/title_screen.tscn" id="17_dd8dv"]
+[ext_resource type="PackedScene" uid="uid://dfdhjh88fdiaa" path="res://Scenes/UI/pause_menu.tscn" id="17_yq4an"]
 [ext_resource type="Resource" uid="uid://begi6h1fhkrrj" path="res://Scripts/Weapon/cannon.tres" id="20_d81lm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6o3nl"]
@@ -165,3 +169,11 @@ weapons = Array[ExtResource("6_qnyor")]([ExtResource("7_fsjwy"), ExtResource("8_
 roll_manager = NodePath("../RollManager")
 
 [node name="HealthBar" parent="." unique_id=1222777575 instance=ExtResource("14_87vak")]
+
+[node name="GameStats" type="Node2D" parent="." unique_id=974650051]
+script = ExtResource("15_vgng5")
+
+[node name="GameOverMenu" parent="." unique_id=1653094003 instance=ExtResource("16_lrmtw")]
+main_menu_scene = ExtResource("17_dd8dv")
+
+[node name="PauseMenu" parent="." unique_id=1159277716 instance=ExtResource("17_yq4an")]

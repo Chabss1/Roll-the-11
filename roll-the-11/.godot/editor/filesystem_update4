@@ -1,9 +1,0 @@
-res://Scripts/Enemies/imp.gd
-res://Scenes/Enemies/Imp.tscn
-res://Scripts/Enemies/fireball.gd
-res://Scenes/Enemies/fireball.tscn
-res://Scenes/Arena/arena.tscn
-res://Scripts/Player/health_bar.gd
-res://Scenes/Player/health_bar.tscn
-res://Scripts/UI/title_screen.gd
-res://Scenes/UI/title_screen.tscn
