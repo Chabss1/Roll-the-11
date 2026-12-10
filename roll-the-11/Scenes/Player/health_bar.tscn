@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cbuirbtbc4da6"]
+
+[ext_resource type="Script" uid="uid://c3vqntha10toe" path="res://Scripts/Player/health_bar.gd" id="1_x3oao"]
+[ext_resource type="Texture2D" uid="uid://dfe6pcqxy2gxe" path="res://Asset/Player/skulls.png" id="2_65li6"]
+
+[node name="HealthBar" type="CanvasLayer" unique_id=1222777575]
+layer = 5
+script = ExtResource("1_x3oao")
+sheet = ExtResource("2_65li6")
+
+[node name="Root" type="Control" parent="." unique_id=1289406513]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 102.0
+offset_bottom = 35.0
+mouse_filter = 2
+
+[node name="Bar" type="TextureProgressBar" parent="Root" unique_id=1642540941]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 5.0
+offset_right = 75.0
+offset_bottom = 15.0
+mouse_filter = 2
+max_value = 5.0
+value = 5.0
+tint_under = Color(0.16, 0.1, 0.2, 0.9)
+
+[node name="Frame" type="TextureRect" parent="Root" unique_id=1929178598]
+layout_mode = 0
+offset_right = 86.0
+offset_bottom = 19.0
+mouse_filter = 2

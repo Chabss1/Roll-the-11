@@ -12,6 +12,7 @@
 [ext_resource type="Resource" uid="uid://b84am26j0l56x" path="res://Scripts/Weapon/smg.tres" id="9_pa1tb"]
 [ext_resource type="Resource" uid="uid://buyg0xp8mhyw7" path="res://Scripts/Weapon/sniper.tres" id="10_nmnh2"]
 [ext_resource type="PackedScene" uid="uid://0fwhktsk0fya" path="res://Scenes/Arena/roll_ui.tscn" id="11_xt8pn"]
+[ext_resource type="PackedScene" uid="uid://cbuirbtbc4da6" path="res://Scenes/Player/health_bar.tscn" id="14_87vak"]
 [ext_resource type="Resource" uid="uid://begi6h1fhkrrj" path="res://Scripts/Weapon/cannon.tres" id="20_d81lm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6o3nl"]
@@ -162,3 +163,5 @@ weapons = Array[ExtResource("6_qnyor")]([ExtResource("7_fsjwy"), ExtResource("8_
 
 [node name="RollUI" parent="." unique_id=443606950 node_paths=PackedStringArray("roll_manager") instance=ExtResource("11_xt8pn")]
 roll_manager = NodePath("../RollManager")
+
+[node name="HealthBar" parent="." unique_id=1222777575 instance=ExtResource("14_87vak")]

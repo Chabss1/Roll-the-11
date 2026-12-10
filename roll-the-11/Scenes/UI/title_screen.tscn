@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://75yh2pcdl3ip"]
+
+[ext_resource type="Script" uid="uid://c4tuv2ereau81" path="res://Scripts/UI/title_screen.gd" id="1_kyvdy"]
+[ext_resource type="Texture2D" uid="uid://cn4rq770lyw54" path="res://Asset/UI/maxresdefault.jpg" id="1_xsyet"]
+[ext_resource type="PackedScene" uid="uid://dblc6cksv5upq" path="res://Scenes/Arena/arena.tscn" id="2_bnqst"]
+
+[node name="Title Screen" type="Node2D" unique_id=1810691344]
+script = ExtResource("1_kyvdy")
+game = ExtResource("2_bnqst")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=5896217]
+offset_left = -3.0
+offset_right = 1160.0
+offset_bottom = 647.0
+texture = ExtResource("1_xsyet")
+expand_mode = 1
+
+[node name="Button" type="Button" parent="." unique_id=749865]
+offset_left = 555.0
+offset_top = 409.0
+offset_right = 600.0
+offset_bottom = 440.0
+text = "start"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
