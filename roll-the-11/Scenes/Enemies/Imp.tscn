@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://csrrhjwlpwybo" path="res://Asset/Enemies/Ranged/imp_red.png" id="1_ghhrh"]
 [ext_resource type="Script" uid="uid://bixnwbcus881a" path="res://Scripts/Enemies/imp.gd" id="1_yk6bn"]
 [ext_resource type="PackedScene" uid="uid://dh8krj8e2id2y" path="res://Scenes/Enemies/fireball.tscn" id="2_h3qh2"]
+[ext_resource type="AudioStream" uid="uid://doyu4w08n1015" path="res://Asset/SoundFx/Hurt/chisper-8-bit-hurt-634753.mp3" id="4_542ec"]
+[ext_resource type="AudioStream" uid="uid://jsmt747q7sce" path="res://Asset/SoundFx/Hurt/ragecore29-htf-blood-splatter-explode-478992.mp3" id="5_rrjx4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yk6bn"]
 atlas = ExtResource("1_ghhrh")
@@ -234,3 +236,9 @@ shape = SubResource("CapsuleShape2D_3tcj4")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Detection_area" unique_id=1148906033]
 position = Vector2(0, -7)
 shape = SubResource("CircleShape2D_1awfo")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1861376149]
+stream = ExtResource("4_542ec")
+
+[node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="." unique_id=576814774]
+stream = ExtResource("5_rrjx4")

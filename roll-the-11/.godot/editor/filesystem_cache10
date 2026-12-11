@@ -29,11 +29,15 @@ Toad_16x16.png::CompressedTexture2D::7837228051348370215::1796868187::1796868271
 ::res://Asset/Player/::1796876374
 Basic Charakter Spritesheet.png::CompressedTexture2D::4927055980673154196::1796613076::1796613079::1::::<><><>0<>0<>140e00ce06abec84438721a18bb601e9<>res://.godot/imported/Basic Charakter Spritesheet.png-c1e9b16abf8424ea1cdc4ed9ce612ee2.ctex::
 skulls.png::CompressedTexture2D::7520372924811764706::1796876370::1796876374::1::::<><><>0<>0<>6f68d09e4877fb8c0e322a3ec3b14f5a<>res://.godot/imported/skulls.png-850a35a3ab6177083b2446f461719ffc.ctex::
-::res://Asset/SoundFx/::1796993669
-::res://Asset/SoundFx/Dice/::1796993671
+::res://Asset/SoundFx/::1796994073
+::res://Asset/SoundFx/Dice/::1796993673
 dice_eleven_roll.wav::AudioStreamWAV::7269627947480140761::1796993552::1796993673::1::::<><><>0<>0<>ce55b533c1e5061ac96eacc5ecbfc4a5<>res://.godot/imported/dice_eleven_roll.wav-778f56e4372bd65228217b79302258b5.sample::
 dice_low_roll.wav::AudioStreamWAV::6300866954284425099::1796993553::1796993673::1::::<><><>0<>0<>59899d53ec87300fc3c8aed3177b70a6<>res://.godot/imported/dice_low_roll.wav-f5d1bbf377f7a3844e64565613d975be.sample::
 dice_tick.wav::AudioStreamWAV::6590414442781546149::1796993551::1796993673::1::::<><><>0<>0<>572ee05ca5fb3f183572e1360cb536d5<>res://.godot/imported/dice_tick.wav-180ebc33a3cc5a434cfd961a39c53894.sample::
+::res://Asset/SoundFx/Hurt/::1796994421
+chisper-8-bit-hurt-634753.mp3::AudioStreamMP3::8192718251639369078::1796994021::1796994077::1::::<><><>0<>0<>dfd406e28567b6593b64172654b6e4b8<>res://.godot/imported/chisper-8-bit-hurt-634753.mp3-c48378db71929cdc5b536efda51b0764.mp3str::
+driken5482-retro-hurt-2-236675.mp3::AudioStreamMP3::3011142859141354871::1796993985::1796994077::1::::<><><>0<>0<>e808c605427a6cb658c3f490d55c7e5b<>res://.godot/imported/driken5482-retro-hurt-2-236675.mp3-c5ac6f137ce450dded8a11b6b03d3acf.mp3str::
+ragecore29-htf-blood-splatter-explode-478992.mp3::AudioStreamMP3::669622653335884240::1796994411::1796994423::1::::<><><>0<>0<>ba4a8732b5ac3e838b9b1cdddd7f1de2<>res://.godot/imported/ragecore29-htf-blood-splatter-explode-478992.mp3-929a3b56f4e30d13e2410fb9e96e743d.mp3str::
 ::res://Asset/SoundFx/Weapons/::1796956221
 cannon_explosion.wav::AudioStreamWAV::8128126675334607432::1796956078::1796956221::1::::<><><>0<>0<>30d4bde8757a12b8c0bd55dfa2fce8a9<>res://.godot/imported/cannon_explosion.wav-875b60d4cc1a6e7f085f915f434c712c.sample::
 cannon_shot.wav::AudioStreamWAV::4205805979275492282::1796956074::1796956221::1::::<><><>0<>0<>0dd7d3b2f9a4bf1739fadbd97811a642<>res://.godot/imported/cannon_shot.wav-17fda06173c2f372c20ead3dd6f80897.sample::
@@ -61,16 +65,16 @@ shotgun_pellet.png::CompressedTexture2D::1901522141072869905::1796772535::179677
 sniper.png::CompressedTexture2D::765915568565781303::1796772997::1796773039::1::::<><><>0<>0<>0dd7135420ba342d4af72ba6b879392e<>res://.godot/imported/sniper.png-6af1171e4b5a097975dd4b0f19bc77a5.ctex::
 sniper_bullet.png::CompressedTexture2D::4775317099939764125::1796773001::1796773039::1::::<><><>0<>0<>00af85020aca7426d20611b39ee84ae0<>res://.godot/imported/sniper_bullet.png-b35b93dca3da24d0f0e6dd4a85fb1e4f.ctex::
 ::res://Scenes/::1796879824
-::res://Scenes/Arena/::1796976758
-Arena.tscn::PackedScene::7252335964950425694::1796976758::0::1::::<><><>0<>0<><>::uid://da5it76i6naqm::::res://Scripts/Arena/arena.gd<>uid://dmjoaxqo6e4ic::::res://Asset/Tileset/Dungeon_Tileset.png<>uid://dha0jsuxxused::::res://Scenes/Player/Player.tscn<>uid://ct1afttpp47tw::::res://Scenes/Enemies/Imp.tscn<>uid://cbuirbtbc4da6::::res://Scenes/Player/health_bar.tscn<>uid://cotog1av7cj6b::::res://Scenes/Enemies/melee_enemy.tscn<>uid://0fwhktsk0fya::::res://Scenes/Arena/roll_ui.tscn<>uid://cvs6804mrdf1r::::res://Scripts/Arena/roll_manager.gd<>uid://dv2bgv6rv80j0::::res://Scripts/Weapon/WeaponData.gd<>uid://ckoqhbjchumj6::::res://Scripts/Weapon/blowoff.tres<>uid://b84am26j0l56x::::res://Scripts/Weapon/smg.tres<>uid://buyg0xp8mhyw7::::res://Scripts/Weapon/sniper.tres<>uid://begi6h1fhkrrj::::res://Scripts/Weapon/cannon.tres<>uid://c71y2uyioqf45::::res://Scripts/Weapon/pistol.tres<>uid://qm1em38ix4lo::::res://Scripts/Arena/game_stats.gd<>uid://dfdhjh88fdiaa::::res://Scenes/UI/pause_menu.tscn<>uid://dn60cxyjqpffn::::res://Scenes/UI/game_over_menu.tscn<>uid://wfhrqekuc37m::::res://Scripts/Arena/game_juice.gd<>uid://b5gr3k3yr10uf::::res://Scripts/Arena/wave_banner.gd<>uid://datwlajbfcqx7::::res://Asset/UI/Minecraft.ttf
+::res://Scenes/Arena/::1796993685
+Arena.tscn::PackedScene::7252335964950425694::1796993685::0::1::::<><><>0<>0<><>::uid://da5it76i6naqm::::res://Scripts/Arena/arena.gd<>uid://dmjoaxqo6e4ic::::res://Asset/Tileset/Dungeon_Tileset.png<>uid://dha0jsuxxused::::res://Scenes/Player/Player.tscn<>uid://ct1afttpp47tw::::res://Scenes/Enemies/Imp.tscn<>uid://cbuirbtbc4da6::::res://Scenes/Player/health_bar.tscn<>uid://cotog1av7cj6b::::res://Scenes/Enemies/melee_enemy.tscn<>uid://0fwhktsk0fya::::res://Scenes/Arena/roll_ui.tscn<>uid://cvs6804mrdf1r::::res://Scripts/Arena/roll_manager.gd<>uid://dv2bgv6rv80j0::::res://Scripts/Weapon/WeaponData.gd<>uid://ckoqhbjchumj6::::res://Scripts/Weapon/blowoff.tres<>uid://b84am26j0l56x::::res://Scripts/Weapon/smg.tres<>uid://cv1gmgbp785df::::res://Asset/SoundFx/Dice/dice_low_roll.wav<>uid://buyg0xp8mhyw7::::res://Scripts/Weapon/sniper.tres<>uid://begi6h1fhkrrj::::res://Scripts/Weapon/cannon.tres<>uid://dbtpye8jhf80l::::res://Asset/SoundFx/Dice/dice_eleven_roll.wav<>uid://c71y2uyioqf45::::res://Scripts/Weapon/pistol.tres<>uid://c05pfsouect1v::::res://Asset/SoundFx/Dice/dice_tick.wav<>uid://qm1em38ix4lo::::res://Scripts/Arena/game_stats.gd<>uid://dfdhjh88fdiaa::::res://Scenes/UI/pause_menu.tscn<>uid://dn60cxyjqpffn::::res://Scenes/UI/game_over_menu.tscn<>uid://wfhrqekuc37m::::res://Scripts/Arena/game_juice.gd<>uid://b5gr3k3yr10uf::::res://Scripts/Arena/wave_banner.gd<>uid://datwlajbfcqx7::::res://Asset/UI/Minecraft.ttf
 roll_ui.tscn::PackedScene::1766391809536280492::1796889349::0::1::::<><><>0<>0<><>::uid://s3wa35ctuytb::::res://Scripts/Arena/roll_ui.gd
-::res://Scenes/Enemies/::1796870440
+::res://Scenes/Enemies/::1796994260
 fireball.tscn::PackedScene::7719346474760388970::1796870274::0::1::::<><><>0<>0<><>::uid://cyik2aptxmqbs::::res://Asset/Enemies/Ranged/fireball.png<>uid://dxfhp1v4wj8mj::::res://Scripts/Enemies/fireball.gd
-Imp.tscn::PackedScene::6160113175081586580::1796870440::0::1::::<><><>0<>0<><>::uid://csrrhjwlpwybo::::res://Asset/Enemies/Ranged/imp_red.png<>uid://bixnwbcus881a::::res://Scripts/Enemies/imp.gd<>uid://dh8krj8e2id2y::::res://Scenes/Enemies/fireball.tscn
-melee_enemy.tscn::PackedScene::5795570474912051571::1796624041::0::1::::<><><>0<>0<><>::uid://c1tyn110uccg6::::res://Scripts/Enemies/melee_enemy.gd<>uid://bsn18oa50lsgi::::res://Asset/Enemies/Melee/enemies-vampire_idle.png<>uid://uahk1x6rngoq::::res://Asset/Enemies/Melee/enemies-vampire_attack.png<>uid://dg0j4goidgdmn::::res://Asset/Enemies/Melee/enemies-vampire_death.png<>uid://bxnrjo8ww776i::::res://Asset/Enemies/Melee/enemies-vampire_movement.png
-::res://Scenes/Player/::1796956417
+Imp.tscn::PackedScene::6160113175081586580::1796994260::0::1::::<><><>0<>0<><>::uid://csrrhjwlpwybo::::res://Asset/Enemies/Ranged/imp_red.png<>uid://bixnwbcus881a::::res://Scripts/Enemies/imp.gd<>uid://dh8krj8e2id2y::::res://Scenes/Enemies/fireball.tscn<>uid://doyu4w08n1015::::res://Asset/SoundFx/Hurt/chisper-8-bit-hurt-634753.mp3
+melee_enemy.tscn::PackedScene::5795570474912051571::1796994239::0::1::::<><><>0<>0<><>::uid://c1tyn110uccg6::::res://Scripts/Enemies/melee_enemy.gd<>uid://bsn18oa50lsgi::::res://Asset/Enemies/Melee/enemies-vampire_idle.png<>uid://uahk1x6rngoq::::res://Asset/Enemies/Melee/enemies-vampire_attack.png<>uid://dg0j4goidgdmn::::res://Asset/Enemies/Melee/enemies-vampire_death.png<>uid://bxnrjo8ww776i::::res://Asset/Enemies/Melee/enemies-vampire_movement.png<>uid://doyu4w08n1015::::res://Asset/SoundFx/Hurt/chisper-8-bit-hurt-634753.mp3
+::res://Scenes/Player/::1796994217
 health_bar.tscn::PackedScene::4884833942467830419::1796877985::0::1::::<><><>0<>0<><>::uid://c3vqntha10toe::::res://Scripts/Player/health_bar.gd<>uid://dfe6pcqxy2gxe::::res://Asset/Player/skulls.png
-Player.tscn::PackedScene::7652118930902783939::1796956417::0::1::::<><><>0<>0<><>::uid://drs8xi7i8mijh::::res://Scripts/Player/player.gd<>uid://ccgx5llb5nojc::::res://Asset/Player/Basic Charakter Spritesheet.png<>uid://cthjfxge4jttf::::res://Scripts/Player/weapon_controller.gd<>uid://dfjqpr3ymj7qj::::res://Scripts/Arena/camera_2d.gd
+Player.tscn::PackedScene::7652118930902783939::1796994217::0::1::::<><><>0<>0<><>::uid://drs8xi7i8mijh::::res://Scripts/Player/player.gd<>uid://ccgx5llb5nojc::::res://Asset/Player/Basic Charakter Spritesheet.png<>uid://cthjfxge4jttf::::res://Scripts/Player/weapon_controller.gd<>uid://dfjqpr3ymj7qj::::res://Scripts/Arena/camera_2d.gd<>uid://bi5vc25r4oc5t::::res://Asset/SoundFx/Hurt/driken5482-retro-hurt-2-236675.mp3
 ::res://Scenes/UI/::1796965521
 game_over_menu.tscn::PackedScene::8137235470699803619::1796951977::0::1::::<><><>0<>0<><>::uid://cdyp1ej1d5isy::::res://Scripts/UI/game_over.gd
 pause_menu.tscn::PackedScene::7516840913774328296::1796891201::0::1::::<><><>0<>0<><>::uid://656j5nl7uwdt::::res://Scripts/UI/pause_menu.gd
@@ -97,11 +101,11 @@ roll_ui.gd::GDScript::1322539053554131063::1796993636::0::1::::<>CanvasLayer<><>
 wave_banner.gd::GDScript::4505555020067042673::1796968263::0::1::::<>CanvasLayer<><>0<>0<><>::
 ::res://Scripts/Enemies/::1796869402
 fireball.gd::GDScript::8784380548777701037::1796870461::0::1::::EnemyFireball<>Area2D<><>0<>0<><>::
-imp.gd::GDScript::2996240786059664288::1796966855::0::1::::<>CharacterBody2D<><>0<>0<><>::
-melee_enemy.gd::GDScript::6638456309384050659::1796966858::0::1::::<>CharacterBody2D<><>0<>0<><>::
+imp.gd::GDScript::2996240786059664288::1796994349::0::1::::<>CharacterBody2D<><>0<>0<><>::
+melee_enemy.gd::GDScript::6638456309384050659::1796994307::0::1::::<>CharacterBody2D<><>0<>0<><>::
 ::res://Scripts/Player/::1796877951
 health_bar.gd::GDScript::6782476618084424660::1796878333::0::1::::<>CanvasLayer<><>0<>0<><>::
-player.gd::GDScript::8391676396548641737::1796780992::0::1::::<>CharacterBody2D<><>0<>0<><>::
+player.gd::GDScript::8391676396548641737::1796994214::0::1::::<>CharacterBody2D<><>0<>0<><>::
 weapon_controller.gd::GDScript::6121436640218410095::1796966431::0::1::::WeaponController<>Node2D<><>0<>0<><>::
 ::res://Scripts/UI/::1796889639
 game_over.gd::GDScript::5033910375113917500::1796890005::0::1::::<>CanvasLayer<><>0<>0<><>::

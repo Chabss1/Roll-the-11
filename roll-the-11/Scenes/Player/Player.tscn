@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ccgx5llb5nojc" path="res://Asset/Player/Basic Charakter Spritesheet.png" id="2_ft8w5"]
 [ext_resource type="Script" uid="uid://cthjfxge4jttf" path="res://Scripts/Player/weapon_controller.gd" id="3_h54ih"]
 [ext_resource type="Script" uid="uid://dfjqpr3ymj7qj" path="res://Scripts/Arena/camera_2d.gd" id="3_ude3g"]
+[ext_resource type="AudioStream" uid="uid://bi5vc25r4oc5t" path="res://Asset/SoundFx/Hurt/driken5482-retro-hurt-2-236675.mp3" id="5_jmcll"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_h54ih"]
 atlas = ExtResource("2_ft8w5")
@@ -136,5 +137,8 @@ shape = SubResource("CapsuleShape2D_ft8w5")
 
 [node name="WeaponController" type="Node2D" parent="." unique_id=1454706092]
 script = ExtResource("3_h54ih")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=833380206]
+stream = ExtResource("5_jmcll")
 
 [connection signal="body_entered" from="Detection_area" to="." method="_on_detection_area_body_entered"]

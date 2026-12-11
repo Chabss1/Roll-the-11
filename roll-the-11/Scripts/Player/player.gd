@@ -13,7 +13,7 @@ var current_health: int
 var _can_take_damage: bool = true
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
-
+@onready var hurt_audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 func _ready() -> void:
 	current_health = max_health
@@ -50,6 +50,7 @@ func update_animation(dir: Vector2) -> void:
 
 func take_damage(amount: int = 1) -> void:
 	get_tree().call_group("camera_shake", "shake", 4.0, 0.2)
+	hurt_audio.play()
 	if debug_damage_log:
 		print("--- Player.take_damage(", amount, ") called. can_take: ", _can_take_damage, " hp: ", current_health)
 		print_stack() # shows exactly which function called this

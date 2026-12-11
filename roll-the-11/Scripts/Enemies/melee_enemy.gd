@@ -37,8 +37,8 @@ var _knockback: Vector2 = Vector2.ZERO
 var _anim_rest_pos: Vector2
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
-
-
+@onready var hurt_audio: AudioStreamPlayer2D = $AudioStreamPlayer2D
+@onready var dead_audio: AudioStreamPlayer2D = $AudioStreamPlayer2D2
 func _ready() -> void:
 	health = max_health
 	add_to_group("enemies")
@@ -169,12 +169,13 @@ func take_damage(amount: int, hit_from: Vector2 = Vector2.INF) -> void:
 	_apply_knockback(hit_from)
 	var cam_strength := death_camera_shake if health <= 0 else hit_camera_shake
 	get_tree().call_group("camera_shake", "shake", cam_strength, camera_shake_duration)
-
+	hurt_audio.play()
 	if health <= 0:
 		state = State.DEAD
 		get_tree().call_group("game_juice", "on_enemy_killed", global_position, 10)
 		get_tree().call_group("game_juice", "spawn_death_burst", global_position, Color("#bd1414"), 20)
 		get_tree().call_group("game_stats", "add_kill", score_value)
+		dead_audio.play()
 		velocity = Vector2.ZERO
 		$CollisionShape2D.set_deferred("disabled", true)
 		anim.modulate = Color.WHITE

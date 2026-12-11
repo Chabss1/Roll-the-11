@@ -1,2 +1,8 @@
 res://Scripts/Arena/roll_ui.gd
 res://Scenes/Arena/Arena.tscn
+res://Scripts/Player/player.gd
+res://Scenes/Player/Player.tscn
+res://Scenes/Enemies/melee_enemy.tscn
+res://Scenes/Enemies/Imp.tscn
+res://Scripts/Enemies/melee_enemy.gd
+res://Scripts/Enemies/imp.gd
