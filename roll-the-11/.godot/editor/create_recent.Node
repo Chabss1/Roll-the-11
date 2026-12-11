@@ -1,3 +1,4 @@
+CanvasLayer
 Node2D
 TileMap
 TileMapLayer
@@ -10,5 +11,4 @@ CollisionShape2D
 Area2D
 AnimatedSprite2D
 CharacterBody2D
-CanvasLayer
 Marker2D

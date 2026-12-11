@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://dfdhjh88fdiaa" path="res://Scenes/UI/pause_menu.tscn" id="16_qv5sw"]
 [ext_resource type="PackedScene" uid="uid://dn60cxyjqpffn" path="res://Scenes/UI/game_over_menu.tscn" id="17_vimpm"]
 [ext_resource type="Script" uid="uid://wfhrqekuc37m" path="res://Scripts/Arena/game_juice.gd" id="18_vimpm"]
+[ext_resource type="Script" uid="uid://b5gr3k3yr10uf" path="res://Scripts/Arena/wave_banner.gd" id="19_ja8rw"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3015k"]
 texture = ExtResource("1_vjiyp")
@@ -147,8 +148,9 @@ sources/0 = SubResource("TileSetAtlasSource_3015k")
 [node name="Arena" type="Node2D" unique_id=1961963751 node_paths=PackedStringArray("roll_manager")]
 script = ExtResource("1_4r4ii")
 enemy_scenes = Array[PackedScene]([ExtResource("2_dm7b8"), ExtResource("3_t32e4")])
+banner_lead_time = 3.0
 roll_manager = NodePath("RollManager")
-starting_weapon = ExtResource("11_av3tb")
+starting_weapon = ExtResource("9_pioo0")
 
 [node name="TileMap" type="TileMap" parent="." unique_id=1440775007]
 tile_set = SubResource("TileSet_hh7ex")
@@ -180,3 +182,8 @@ script = ExtResource("12_am0bh")
 
 [node name="GameJuice" type="Node2D" parent="." unique_id=903867222 groups=["game_juice"]]
 script = ExtResource("18_vimpm")
+
+[node name="WaveBanner" type="CanvasLayer" parent="." unique_id=1647980387 node_paths=PackedStringArray("arena")]
+script = ExtResource("19_ja8rw")
+arena = NodePath("..")
+hold_duration = 5.0
