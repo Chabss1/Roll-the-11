@@ -17,6 +17,9 @@ extends CanvasLayer
 @export var low_roll_threshold: int = 2
 @export var low_roll_sfx: AudioStream
 @export var eleven_sfx: AudioStream
+## Short click played on every flicker of the die while spinning (e.g. dice_tick.wav).
+@export var tick_sfx: AudioStream
+@export var tick_volume_db: float = -6.0
 @export var music_bus_name: String = "Music"
 @export var music_boost_db: float = 4.0
 @export var distortion_effect_index: int = -1
@@ -33,6 +36,7 @@ const DARK := Color(0.1, 0.1, 0.18)
 var _die_style: StyleBoxFlat
 var _flash_rect: ColorRect
 var _sfx_player: AudioStreamPlayer
+var _tick_player: AudioStreamPlayer
 var _active: bool = false
 var _eleven_wave_active: bool = false
 var _base_music_db: float = 0.0
@@ -68,6 +72,12 @@ func _ready() -> void:
 			parent.wave_cleared.connect(_on_wave_cleared)
 
 
+func _exit_tree() -> void:
+	# Never leave slow-motion or boosted music behind when the scene is left or restarted.
+	Engine.time_scale = 1.0
+	_set_eleven_audio_state(false)
+
+
 func _setup_flash_overlay() -> void:
 	_flash_rect = ColorRect.new()
 	_flash_rect.name = "ScreenFlash"
@@ -82,6 +92,12 @@ func _setup_sfx_player() -> void:
 	_sfx_player.name = "RollSfxPlayer"
 	_sfx_player.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(_sfx_player)
+
+	# Separate player for the ticks so they never cut off the result sound.
+	_tick_player = AudioStreamPlayer.new()
+	_tick_player.name = "RollTickPlayer"
+	_tick_player.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_tick_player)
 
 
 func _capture_music_baseline() -> void:
@@ -107,6 +123,7 @@ func _on_spin_tick(number: int) -> void:
 	if not _active:
 		_begin()
 	_number.text = str(number)
+	_play_tick()
 	_die.rotation_degrees = randf_range(-14.0, 14.0)
 	_pop(1.12, 0.06)
 
@@ -191,8 +208,8 @@ func _punch_camera() -> void:
 func _do_slow_mo_hitstop() -> void:
 	Engine.time_scale = hitstop_scale
 	await get_tree().create_timer(hitstop_duration, true, false, true).timeout
-	if not get_tree().paused:
-		Engine.time_scale = 1.0
+	# Always restore. (Before, it stayed slow if the game was paused at this moment.)
+	Engine.time_scale = 1.0
 
 
 func _set_eleven_wave_visuals(enabled: bool) -> void:
@@ -223,6 +240,15 @@ func _set_eleven_audio_state(enabled: bool) -> void:
 func _play_sfx(stream: AudioStream) -> void:
 	_sfx_player.stream = stream
 	_sfx_player.play()
+
+
+func _play_tick() -> void:
+	if tick_sfx == null:
+		return
+	_tick_player.stream = tick_sfx
+	_tick_player.volume_db = tick_volume_db
+	_tick_player.pitch_scale = randf_range(0.92, 1.1)
+	_tick_player.play()
 
 
 func _on_wave_started(_wave: int) -> void:

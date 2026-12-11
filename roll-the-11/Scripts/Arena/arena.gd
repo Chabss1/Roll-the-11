@@ -176,7 +176,6 @@ func _spawn_enemy() -> void:
 
 	enemy.tree_exited.connect(_on_enemy_removed)
 
-
 func _on_enemy_removed() -> void:
 	if not is_inside_tree():
 		return
