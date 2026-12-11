@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b4157kgt0a8bt" path="res://Asset/Weapons/pistol.png" id="1_m3w5w"]
 [ext_resource type="PackedScene" uid="uid://cissjtvq42fir" path="res://Scenes/Weapons/pistol_bullet.tscn" id="2_f0fml"]
 [ext_resource type="PackedScene" uid="uid://baa7encaghneo" path="res://Scenes/Weapons/pistol.tscn" id="4_doagl"]
+[ext_resource type="AudioStream" uid="uid://5qy4lfim0ibq" path="res://Asset/SoundFx/Weapons/pistol_shot.wav" id="4_f0fml"]
 
 [resource]
 script = ExtResource("1_2nfjl")
@@ -11,4 +12,5 @@ display_name = "PEW"
 icon = ExtResource("1_m3w5w")
 weapon_scene = ExtResource("4_doagl")
 projectile_scene = ExtResource("2_f0fml")
+shoot_sound = ExtResource("4_f0fml")
 metadata/_custom_type_script = "uid://dv2bgv6rv80j0"

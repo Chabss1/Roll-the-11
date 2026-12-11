@@ -182,6 +182,8 @@ func take_damage(amount: int, hit_from: Vector2 = Vector2.INF) -> void:
 
 	if health <= 0:
 		state = State.DEAD
+		get_tree().call_group("game_juice", "on_enemy_killed", global_position, 10)
+		get_tree().call_group("game_juice", "spawn_death_burst", global_position, Color(1.0, 0.35, 0.45, 1.0), 20)
 		get_tree().call_group("game_stats", "add_kill", score_value)
 		velocity = Vector2.ZERO
 		$CollisionShape2D.set_deferred("disabled", true)

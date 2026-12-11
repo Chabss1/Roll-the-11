@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://qm1em38ix4lo" path="res://Scripts/Arena/game_stats.gd" id="12_am0bh"]
 [ext_resource type="PackedScene" uid="uid://dfdhjh88fdiaa" path="res://Scenes/UI/pause_menu.tscn" id="16_qv5sw"]
 [ext_resource type="PackedScene" uid="uid://dn60cxyjqpffn" path="res://Scenes/UI/game_over_menu.tscn" id="17_vimpm"]
+[ext_resource type="Script" uid="uid://wfhrqekuc37m" path="res://Scripts/Arena/game_juice.gd" id="18_vimpm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3015k"]
 texture = ExtResource("1_vjiyp")
@@ -176,3 +177,6 @@ script = ExtResource("12_am0bh")
 [node name="PauseMenu" parent="." unique_id=1901607710 instance=ExtResource("16_qv5sw")]
 
 [node name="GameOverMenu" parent="." unique_id=1653094003 instance=ExtResource("17_vimpm")]
+
+[node name="GameJuice" type="Node2D" parent="." unique_id=903867222 groups=["game_juice"]]
+script = ExtResource("18_vimpm")

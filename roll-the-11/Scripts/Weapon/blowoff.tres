@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dbupj2yq6vqcy" path="res://Asset/Weapons/shotgun.png" id="1_vl75m"]
 [ext_resource type="PackedScene" uid="uid://cq6piyba5h7nb" path="res://Scenes/Weapons/shotgun_bullets.tscn" id="2_svr4i"]
 [ext_resource type="PackedScene" uid="uid://m51uksmyrnyv" path="res://Scenes/Weapons/blow_off.tscn" id="4_khcls"]
+[ext_resource type="AudioStream" uid="uid://b71t423l1detm" path="res://Asset/SoundFx/Weapons/shotgun_blast.wav" id="4_svr4i"]
 
 [resource]
 script = ExtResource("1_e8rr5")
@@ -12,6 +13,7 @@ display_name = "BLOWOFF"
 icon = ExtResource("1_vl75m")
 weapon_scene = ExtResource("4_khcls")
 projectile_scene = ExtResource("2_svr4i")
+shoot_sound = ExtResource("4_svr4i")
 damage = 2
 fire_rate = 1.0
 projectiles = 2

@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://w4titnfocn4b" path="res://Asset/Weapons/heavy_cannon.png" id="1_aggxl"]
 [ext_resource type="Script" uid="uid://dv2bgv6rv80j0" path="res://Scripts/Weapon/WeaponData.gd" id="1_e8mq3"]
 [ext_resource type="PackedScene" uid="uid://bhdsbob23bb3q" path="res://Scenes/Weapons/cannon_bullet.tscn" id="2_xtarw"]
+[ext_resource type="AudioStream" uid="uid://b06lalte88u5w" path="res://Asset/SoundFx/Weapons/cannon_shot.wav" id="4_1tsw7"]
 [ext_resource type="PackedScene" uid="uid://0sffx6kyjetd" path="res://Scenes/Weapons/cannon.tscn" id="4_esb65"]
 
 [resource]
@@ -12,6 +13,7 @@ display_name = "CANNON"
 icon = ExtResource("1_aggxl")
 weapon_scene = ExtResource("4_esb65")
 projectile_scene = ExtResource("2_xtarw")
+shoot_sound = ExtResource("4_1tsw7")
 damage = 5
 fire_rate = 1.0
 projectiles = 3

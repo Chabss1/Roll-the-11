@@ -1,19 +1,11 @@
 class_name CannonProjectile
 extends Projectile
-## A slow cannonball that EXPLODES, damaging every enemy in a radius.
-## Scene layout:  Cannonball (Area2D + THIS script, not projectile.gd)
-##                 |- Sprite2D  (cannonball.png)
-##                 '- CollisionShape2D (small circle)
-## Put this scene in heavy_cannon.tres -> Projectile Scene.
-## Uses the weapon's Damage as the center-of-explosion damage; Pierce is ignored.
 
-## How far the blast reaches (pixels).
 @export var explosion_radius: float = 48.0
-## Damage at the very edge of the blast, as a fraction of full damage (1.0 = no falloff).
 @export_range(0.0, 1.0) var edge_damage_multiplier: float = 0.5
-## How long the blast animation lasts (seconds).
 @export var explosion_duration: float = 0.25
-## Camera shake strength (pixels) when the shell explodes.
+@export var explosion_sound: AudioStream
+@export var explosion_sound_volume_db: float = 0.0
 @export var explosion_shake: float = 6.0
 
 var _exploding: bool = false
@@ -49,6 +41,7 @@ func _explode() -> void:
 	_explode_t = 0.0
 	set_deferred("monitoring", false)
 	get_tree().call_group("camera_shake", "shake", explosion_shake, 0.3)
+	_play_explosion_sound()
 
 	for c in get_children():
 		if c is Sprite2D or c is AnimatedSprite2D:
@@ -67,6 +60,19 @@ func _explode() -> void:
 		enemy.take_damage(maxi(1, roundi(damage * falloff)), global_position)
 
 	queue_redraw()
+
+
+func _play_explosion_sound() -> void:
+	if explosion_sound == null:
+		return
+	
+	var p := AudioStreamPlayer.new()
+	p.stream = explosion_sound
+	p.volume_db = explosion_sound_volume_db
+	p.pitch_scale = randf_range(0.92, 1.08)
+	p.finished.connect(p.queue_free)
+	get_tree().current_scene.add_child(p)
+	p.play()
 
 
 func _draw() -> void:
