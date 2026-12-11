@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://2k35u8jj5tb6" path="res://Asset/Weapons/staff_11.png" id="1_hk5y2"]
 [ext_resource type="PackedScene" uid="uid://bsksjg57v3eap" path="res://Scenes/Weapons/staff_orb.tscn" id="2_vvmfe"]
 [ext_resource type="PackedScene" uid="uid://dngx0oumm7ude" path="res://Scenes/Weapons/staff.tscn" id="4_4apsh"]
+[ext_resource type="AudioStream" uid="uid://bgy4bqytnv3mo" path="res://Asset/SoundFx/Weapons/yodguard-fire-magic-5-378639.mp3" id="4_nlw0m"]
 
 [resource]
 script = ExtResource("1_4mj7a")
@@ -12,6 +13,7 @@ display_name = "Old Staff"
 icon = ExtResource("1_hk5y2")
 weapon_scene = ExtResource("4_4apsh")
 projectile_scene = ExtResource("2_vvmfe")
+shoot_sound = ExtResource("4_nlw0m")
 damage = 50
 fire_rate = 1.0
 projectile_speed = 100.0

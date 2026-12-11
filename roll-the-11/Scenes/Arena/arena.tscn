@@ -155,7 +155,7 @@ script = ExtResource("1_4r4ii")
 enemy_scenes = Array[PackedScene]([ExtResource("2_dm7b8"), ExtResource("3_t32e4")])
 banner_lead_time = 3.0
 roll_manager = NodePath("RollManager")
-starting_weapon = ExtResource("11_av3tb")
+starting_weapon = ExtResource("4_3015k")
 
 [node name="TileMap" type="TileMap" parent="." unique_id=1440775007]
 tile_set = SubResource("TileSet_hh7ex")
