@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://dn60cxyjqpffn" path="res://Scenes/UI/game_over_menu.tscn" id="17_vimpm"]
 [ext_resource type="Script" uid="uid://wfhrqekuc37m" path="res://Scripts/Arena/game_juice.gd" id="18_vimpm"]
 [ext_resource type="Script" uid="uid://b5gr3k3yr10uf" path="res://Scripts/Arena/wave_banner.gd" id="19_ja8rw"]
+[ext_resource type="FontFile" uid="uid://datwlajbfcqx7" path="res://Asset/UI/Minecraft.ttf" id="20_pioo0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3015k"]
 texture = ExtResource("1_vjiyp")
@@ -187,3 +188,41 @@ script = ExtResource("18_vimpm")
 script = ExtResource("19_ja8rw")
 arena = NodePath("..")
 hold_duration = 5.0
+
+[node name="Text" type="Label" parent="." unique_id=114743300]
+offset_left = 98.0
+offset_top = 64.0
+offset_right = 273.0
+offset_bottom = 195.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.43137255)
+theme_override_fonts/font = ExtResource("20_pioo0")
+theme_override_font_sizes/font_size = 32
+text = "W
+A S D"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text2" type="Label" parent="." unique_id=1576621072]
+offset_left = 102.0
+offset_top = 120.0
+offset_right = 277.0
+offset_bottom = 251.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.43137255)
+theme_override_fonts/font = ExtResource("20_pioo0")
+theme_override_font_sizes/font_size = 32
+text = "To move"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text3" type="Label" parent="." unique_id=1412347746]
+offset_left = 306.0
+offset_top = 96.0
+offset_right = 481.0
+offset_bottom = 227.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.43137255)
+theme_override_fonts/font = ExtResource("20_pioo0")
+theme_override_font_sizes/font_size = 32
+text = "LMB
+to shoot"
+horizontal_alignment = 1
+vertical_alignment = 1
