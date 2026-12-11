@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dngx0oumm7ude"]
+
+[ext_resource type="Texture2D" uid="uid://2k35u8jj5tb6" path="res://Asset/Weapons/staff_11.png" id="1_4ici0"]
+
+[node name="Staff" type="Node2D" unique_id=1701304338]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=486633931]
+position = Vector2(1, -7)
+texture = ExtResource("1_4ici0")
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=2095783475]
+position = Vector2(10, -6)

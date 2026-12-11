@@ -1,3 +1,7 @@
+Marker2D
+Sprite2D
+CollisionShape2D
+Area2D
 AudioStreamPlayer2D
 Label
 CanvasLayer
@@ -8,7 +12,4 @@ Button
 TextureButton
 TextureRect
 Panel
-Sprite2D
-CollisionShape2D
-Area2D
 AnimatedSprite2D

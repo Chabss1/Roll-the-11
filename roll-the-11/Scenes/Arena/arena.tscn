@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://ct1afttpp47tw" path="res://Scenes/Enemies/Imp.tscn" id="2_dm7b8"]
 [ext_resource type="PackedScene" uid="uid://cbuirbtbc4da6" path="res://Scenes/Player/health_bar.tscn" id="3_iyhve"]
 [ext_resource type="PackedScene" uid="uid://cotog1av7cj6b" path="res://Scenes/Enemies/melee_enemy.tscn" id="3_t32e4"]
+[ext_resource type="Resource" uid="uid://cwk1yyr53xi2o" path="res://Scripts/Weapon/Staff.tres" id="4_3015k"]
 [ext_resource type="PackedScene" uid="uid://0fwhktsk0fya" path="res://Scenes/Arena/roll_ui.tscn" id="4_dm7b8"]
 [ext_resource type="Script" uid="uid://cvs6804mrdf1r" path="res://Scripts/Arena/roll_manager.gd" id="5_t32e4"]
 [ext_resource type="Script" uid="uid://dv2bgv6rv80j0" path="res://Scripts/Weapon/WeaponData.gd" id="6_qv5sw"]
@@ -184,7 +185,7 @@ tick_sfx = ExtResource("11_hh7ex")
 
 [node name="RollManager" type="Node2D" parent="." unique_id=1151355378]
 script = ExtResource("5_t32e4")
-weapons = Array[ExtResource("6_qv5sw")]([ExtResource("7_vimpm"), ExtResource("8_ja8rw"), ExtResource("9_pioo0"), ExtResource("10_50kmb"), ExtResource("11_av3tb")])
+weapons = Array[ExtResource("6_qv5sw")]([ExtResource("7_vimpm"), ExtResource("8_ja8rw"), ExtResource("9_pioo0"), ExtResource("10_50kmb"), ExtResource("11_av3tb"), ExtResource("4_3015k")])
 
 [node name="GameStats" type="Node2D" parent="." unique_id=715479607]
 script = ExtResource("12_am0bh")

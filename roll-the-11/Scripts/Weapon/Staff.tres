@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://cwk1yyr53xi2o"]
+
+[ext_resource type="Script" uid="uid://dv2bgv6rv80j0" path="res://Scripts/Weapon/WeaponData.gd" id="1_4mj7a"]
+[ext_resource type="Texture2D" uid="uid://2k35u8jj5tb6" path="res://Asset/Weapons/staff_11.png" id="1_hk5y2"]
+[ext_resource type="PackedScene" uid="uid://bsksjg57v3eap" path="res://Scenes/Weapons/staff_orb.tscn" id="2_vvmfe"]
+[ext_resource type="PackedScene" uid="uid://dngx0oumm7ude" path="res://Scenes/Weapons/staff.tscn" id="4_4apsh"]
+
+[resource]
+script = ExtResource("1_4mj7a")
+number = 11
+display_name = "Old Staff"
+icon = ExtResource("1_hk5y2")
+weapon_scene = ExtResource("4_4apsh")
+projectile_scene = ExtResource("2_vvmfe")
+damage = 50
+fire_rate = 1.0
+projectile_speed = 100.0
+metadata/_custom_type_script = "uid://dv2bgv6rv80j0"
