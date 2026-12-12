@@ -48,10 +48,23 @@ signal game_won
 @export var boss_wave_extra_enemies: int = 3
 
 
+@export_group("Background Music")
+
+@export var normal_wave_music: AudioStream
+@export var boss_wave_music: AudioStream
+@export var bgm_volume_db: float = -6.0
+@export var bgm_crossfade_duration: float = 1.0
+@export var stop_music_on_win: bool = false
+
+
 var wave: int = 0
 var _remaining_to_spawn: int = 0
 var _alive: int = 0
 var _wave_active: bool = false
+
+var _bgm_player: AudioStreamPlayer
+var _bgm_tween: Tween
+var _active_bgm_mode: String = "" # "", "normal", "boss"
 
 @onready var tile_map: Node2D = get_node_or_null("TileMap")
 @onready var text: CanvasItem = get_node_or_null("Text")
@@ -60,6 +73,7 @@ var _wave_active: bool = false
 
 
 func _ready() -> void:
+	_setup_bgm_player()
 	_connect_weapons()
 
 	await get_tree().create_timer(first_wave_delay, false).timeout
@@ -86,6 +100,74 @@ func _ready() -> void:
 	start_next_wave()
 
 
+func _setup_bgm_player() -> void:
+	_bgm_player = AudioStreamPlayer.new()
+	_bgm_player.name = "BGMAudioPlayer"
+	_bgm_player.bus = "Master" # Change to "Music" if you have a dedicated Music bus
+	_bgm_player.volume_db = -80.0
+	_bgm_player.finished.connect(_on_bgm_finished)
+	add_child(_bgm_player)
+
+
+func _on_bgm_finished() -> void:
+	if is_inside_tree() and _active_bgm_mode != "" and _bgm_player != null and _bgm_player.stream != null:
+		_bgm_player.play()
+
+
+func _play_bgm(stream: AudioStream, mode: String, force_restart: bool = false) -> void:
+	if _bgm_player == null:
+		return
+
+	if _active_bgm_mode == mode and _bgm_player.stream == stream and _bgm_player.playing and not force_restart:
+		return
+
+	_active_bgm_mode = mode
+
+	if stream == null:
+		_fade_out_bgm()
+		return
+
+	if _bgm_tween != null and _bgm_tween.is_valid():
+		_bgm_tween.kill()
+
+	var fade_time := maxf(bgm_crossfade_duration, 0.05)
+
+	if _bgm_player.playing:
+		var out_tween := create_tween()
+		out_tween.tween_property(_bgm_player, "volume_db", -80.0, fade_time * 0.5)
+		await out_tween.finished
+		if not is_inside_tree():
+			return
+
+	_bgm_player.stream = stream
+	_bgm_player.volume_db = -80.0
+	_bgm_player.play()
+
+	_bgm_tween = create_tween()
+	_bgm_tween.tween_property(_bgm_player, "volume_db", bgm_volume_db, fade_time * 0.5)
+
+
+func _fade_out_bgm() -> void:
+	if _bgm_player == null or not _bgm_player.playing:
+		return
+
+	if _bgm_tween != null and _bgm_tween.is_valid():
+		_bgm_tween.kill()
+
+	_active_bgm_mode = ""
+	var fade_time := maxf(bgm_crossfade_duration, 0.05)
+	_bgm_tween = create_tween()
+	_bgm_tween.tween_property(_bgm_player, "volume_db", -80.0, fade_time)
+	_bgm_tween.tween_callback(_bgm_player.stop)
+
+
+func _update_bgm_for_wave(target_wave: int) -> void:
+	if target_wave >= final_wave:
+		_play_bgm(boss_wave_music, "boss")
+	else:
+		_play_bgm(normal_wave_music, "normal")
+
+
 func _connect_weapons() -> void:
 	var player := get_tree().get_first_node_in_group("player")
 
@@ -108,6 +190,7 @@ func _connect_weapons() -> void:
 func start_next_wave() -> void:
 	wave += 1
 	_wave_active = true
+	_update_bgm_for_wave(wave)
 
 	get_tree().call_group("game_stats", "set_wave", wave)
 
@@ -191,6 +274,9 @@ func _finish_wave() -> void:
 	wave_cleared.emit(wave)
 
 	if wave >= final_wave:
+		if stop_music_on_win:
+			_fade_out_bgm()
+
 		await get_tree().create_timer(0.8, false).timeout
 
 		if is_inside_tree():

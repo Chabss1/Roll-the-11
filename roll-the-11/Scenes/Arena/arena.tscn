@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://b2v663tvw6slw" path="res://Scenes/Enemies/boss.tscn" id="5_3ytrw"]
 [ext_resource type="Script" uid="uid://cvs6804mrdf1r" path="res://Scripts/Arena/roll_manager.gd" id="5_t32e4"]
 [ext_resource type="Script" uid="uid://dv2bgv6rv80j0" path="res://Scripts/Weapon/WeaponData.gd" id="6_qv5sw"]
+[ext_resource type="AudioStream" uid="uid://bxap5rc6pdips" path="res://Asset/SoundFx/yevhenastafiev-warrior-soldier-music-526082.mp3" id="6_xrte7"]
+[ext_resource type="AudioStream" uid="uid://coe3d50fs0i33" path="res://Asset/SoundFx/junipersona-to-the-death-159171.mp3" id="7_p7y78"]
 [ext_resource type="Resource" uid="uid://ckoqhbjchumj6" path="res://Scripts/Weapon/blowoff.tres" id="7_vimpm"]
 [ext_resource type="Resource" uid="uid://b84am26j0l56x" path="res://Scripts/Weapon/smg.tres" id="8_ja8rw"]
 [ext_resource type="AudioStream" uid="uid://cv1gmgbp785df" path="res://Asset/SoundFx/Dice/dice_low_roll.wav" id="9_am0bh"]
@@ -157,9 +159,12 @@ sources/0 = SubResource("TileSetAtlasSource_3015k")
 script = ExtResource("1_4r4ii")
 enemy_scenes = Array[PackedScene]([ExtResource("2_dm7b8"), ExtResource("3_t32e4")])
 roll_manager = NodePath("RollManager")
-starting_weapon = ExtResource("11_av3tb")
+starting_weapon = ExtResource("4_3015k")
+final_wave = 2
 boss_scene = ExtResource("5_3ytrw")
 boss_wave_extra_enemies = 10
+normal_wave_music = ExtResource("7_p7y78")
+boss_wave_music = ExtResource("6_xrte7")
 
 [node name="TileMap" type="TileMap" parent="." unique_id=1440775007]
 tile_set = SubResource("TileSet_hh7ex")
