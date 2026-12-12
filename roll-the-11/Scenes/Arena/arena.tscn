@@ -29,6 +29,7 @@
 [ext_resource type="FontFile" uid="uid://datwlajbfcqx7" path="res://Asset/UI/Minecraft.ttf" id="20_pioo0"]
 [ext_resource type="AudioStream" uid="uid://c60fb0nm8ypwa" path="res://Asset/SoundFx/Dice/wave_start.wav" id="24_n32uh"]
 [ext_resource type="AudioStream" uid="uid://ks7jqnocqgkw" path="res://Asset/SoundFx/Dice/boss_wave.wav" id="25_3ytrw"]
+[ext_resource type="PackedScene" uid="uid://dg02u55fojwt2" path="res://Scenes/UI/win_screen.tscn" id="30_p7y78"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3015k"]
 texture = ExtResource("1_vjiyp")
@@ -250,3 +251,6 @@ text = "LMB
 to shoot"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="WinScreen" parent="." unique_id=730085124 node_paths=PackedStringArray("arena") instance=ExtResource("30_p7y78")]
+arena = NodePath("..")

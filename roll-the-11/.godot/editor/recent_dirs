@@ -1,3 +1,4 @@
+res://Scripts/UI/
 res://Asset/Enemies/
 res://Scripts/Enemies/
 res://Scripts/Weapon/
@@ -6,7 +7,6 @@ res://Scenes/Weapons/
 res://Scripts/Arena/
 res://Scenes/UI/
 res://Scenes/Arena/
-res://Scripts/UI/
 res://Asset/Player/
 res://Scripts/Player/
 res://Asset/Enemies/Ranged/

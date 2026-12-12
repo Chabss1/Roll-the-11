@@ -123,6 +123,8 @@ height = 42.0
 [node name="Boss" type="CharacterBody2D" unique_id=781202393]
 script = ExtResource("2_boss")
 sheet = SubResource("Resource_5afma")
+boss_name = "OVERLORD"
+max_health = 100
 slam_range = 75.0
 slam_radius = 75.0
 slam_damage = 3
@@ -132,7 +134,7 @@ fireball_scene = ExtResource("2_5afma")
 position = Vector2(1, -23)
 sprite_frames = SubResource("SpriteFrames_boss")
 animation = &"walk"
-frame_progress = 0.9915259
+frame_progress = 0.509556
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=833291276]
 position = Vector2(1, -22)

@@ -1,8 +1,5 @@
+res://Scripts/UI/win_screen.gd
+res://Scenes/UI/win_screen.tscn
 res://Scenes/Arena/Arena.tscn
-res://Scripts/Arena/arena.gd
-res://Scripts/Enemies/boss.gd
 res://Scenes/Enemies/boss.tscn
-res://Scripts/Weapon/boss_fireball.gd
-res://Scenes/Enemies/boss_fireball.tscn
-res://Scripts/Enemies/fireball.gd
-res://Scripts/Enemies/boss_fireball.gd
+res://Scripts/Weapon/sniper.tres
