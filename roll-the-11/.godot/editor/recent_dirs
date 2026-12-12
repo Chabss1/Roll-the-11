@@ -1,4 +1,7 @@
+res://Asset/Enemies/
+res://Scripts/Enemies/
 res://Scripts/Weapon/
+res://Scenes/Enemies/
 res://Scenes/Weapons/
 res://Scripts/Arena/
 res://Scenes/UI/
@@ -7,7 +10,5 @@ res://Scripts/UI/
 res://Asset/Player/
 res://Scripts/Player/
 res://Asset/Enemies/Ranged/
-res://Scripts/Enemies/
-res://Scenes/Enemies/
 res://Asset/Weapons/
 res://Asset/Enemies/Melee/

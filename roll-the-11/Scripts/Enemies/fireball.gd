@@ -26,7 +26,7 @@ func _ready() -> void:
 		if sprite.sprite_frames.has_animation("fire"):
 			sprite.play("fire")
 		else:
-			sprite.play()  # plays the current/default animation
+			sprite.play()  # plays the current/default animation0
 		if fix_upside_down and direction.x < 0.0:
 			sprite.flip_v = true
 

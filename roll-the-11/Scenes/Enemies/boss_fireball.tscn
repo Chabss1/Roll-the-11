@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://dj7k7coajta33"]
+
+[ext_resource type="Script" uid="uid://b3djbm26xsgks" path="res://Scripts/Enemies/boss_fireball.gd" id="1_dgb0x"]
+[ext_resource type="Texture2D" uid="uid://dl7bc4t1yfk7s" path="res://Asset/Enemies/boss_fireball_sheet.png" id="2_0swcv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b4v23"]
+atlas = ExtResource("2_0swcv")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dgb0x"]
+atlas = ExtResource("2_0swcv")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0swcv"]
+atlas = ExtResource("2_0swcv")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cgjbm"]
+atlas = ExtResource("2_0swcv")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cpbb7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b4v23")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dgb0x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0swcv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cgjbm")
+}],
+"loop": true,
+"name": &"fire",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fe1d1"]
+radius = 3.9999745
+height = 13.999944
+
+[node name="boss_fireball" type="Area2D" unique_id=519562406]
+script = ExtResource("1_dgb0x")
+sheet = ExtResource("2_0swcv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2142780663]
+position = Vector2(0, -8)
+rotation = 1.5663875
+sprite_frames = SubResource("SpriteFrames_cpbb7")
+animation = &"fire"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1105895699]
+position = Vector2(1.8626451e-09, -7)
+rotation = 3.1444383
+shape = SubResource("CapsuleShape2D_fe1d1")
